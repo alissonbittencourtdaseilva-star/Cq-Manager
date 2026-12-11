@@ -1,0 +1,3206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CQ Manager — Quality Certificate and Invoice Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.18s ease-out; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.left-3{left:0.75rem}.right-2\.5{right:0.625rem}.top-0{top:0px}.top-1\/2{top:50%}.bottom-4{bottom:1rem}.right-4{right:1rem}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.col-span-2{grid-column:span 2 / span 2}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mb-2{margin-bottom:0.5rem}.mt-2{margin-top:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.max-h-96{max-height:24rem}.max-h-\[92vh\]{max-height:92vh}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-9{width:2.25rem}.w-full{width:100%}.w-8{width:2rem}.min-w-0{min-width:0px}.max-w-4xl{max-width:56rem}.max-w-\[1440px\]{max-width:1440px}.max-w-2xl{max-width:42rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-\[120px\]{max-width:120px}.max-w-\[140px\]{max-width:140px}.max-w-\[180px\]{max-width:180px}.max-w-\[220px\]{max-width:220px}.max-w-full{max-width:100%}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-x-1 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.25rem * var(--tw-space-x-reverse));margin-left:calc(0.25rem * calc(1 - var(--tw-space-x-reverse)))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-0{border-width:0px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-black\/10{border-color:rgb(0 0 0 / 0.1)}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-blue-400{--tw-border-opacity:1;border-color:rgb(96 165 250 / var(--tw-border-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-500{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/60{background-color:rgb(248 250 252 / 0.6)}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50\/40{background-color:rgb(255 251 235 / 0.4)}.bg-blue-50\/40{background-color:rgb(239 246 255 / 0.4)}.bg-emerald-50\/40{background-color:rgb(236 253 245 / 0.4)}.bg-rose-50\/40{background-color:rgb(255 241 242 / 0.4)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.p-0{padding:0px}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.pb-3{padding-bottom:0.75rem}.pl-2{padding-left:0.5rem}.pl-9{padding-left:2.25rem}.pr-3{padding-right:0.75rem}.pr-9{padding-right:2.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-wide{letter-spacing:0.025em}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-700{--tw-text-opacity:1;color:rgb(180 83 9 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-rose-900{--tw-text-opacity:1;color:rgb(136 19 55 / var(--tw-text-opacity, 1))}.opacity-90{opacity:0.9}.opacity-80{opacity:0.8}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-blue-500{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.backdrop-blur-\[1px\]{--tw-backdrop-blur:blur(1px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:border-blue-400:hover{--tw-border-opacity:1;border-color:rgb(96 165 250 / var(--tw-border-opacity, 1))}.hover\:bg-blue-50\/30:hover{background-color:rgb(239 246 255 / 0.3)}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200\/70:hover{background-color:rgb(226 232 240 / 0.7)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-900:hover{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50\/90:hover{background-color:rgb(248 250 252 / 0.9)}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:shadow:hover{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-blue-500:focus{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-blue-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(59 130 246 / var(--tw-ring-opacity, 1))}.focus\:ring-blue-500\/20:focus{--tw-ring-color:rgb(59 130 246 / 0.2)}@media (min-width: 640px){.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:col-span-3{grid-column:span 3 / span 3}.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:hidden{display:none}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2{gap:0.5rem}.sm\:gap-3{gap:0.75rem}.sm\:self-center{align-self:center}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-0{padding-left:0px;padding-right:0px}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:block{display:block}.md\:flex{display:flex}}@media (min-width: 1024px){.lg\:col-span-2{grid-column:span 2 / span 2}.lg\:inline-flex{display:inline-flex}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}}@media (min-width: 1280px){.xl\:table-cell{display:table-cell}}</style>
+  <style>
+    /* Custom styles for new features (100% offline / Win7 compatible) */
+    .cq-progress-track { width: 100%; height: 8px; background: #e2e8f0; border-radius: 9999px; overflow: hidden; }
+    .cq-progress-fill { height: 100%; border-radius: 9999px; transition: width 0.25s ease; }
+    @keyframes spamPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.45); }
+      50% { box-shadow: 0 0 0 12px rgba(225, 29, 72, 0); }
+    }
+    .spam-alert-box { animation: spamPulse 1.4s infinite; border: 2px solid #e11d48; }
+    .cq-modal-tab-active { border-bottom: 2px solid #2563eb; color: #2563eb; background: #ffffff; }
+    .cq-modal-tab-inactive { border-bottom: 2px solid transparent; color: #64748b; }
+    .cq-modal-tab-inactive:hover { color: #1e293b; }
+    .cq-copy-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      font-size: 0.8125rem;
+      color: #0f172a;
+    }
+    .gap-2\.5 { gap: 0.625rem; }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .bg-rose-600 { background-color: #e11d48; }
+    .hover\:bg-rose-700:hover { background-color: #be123c; }
+    .border-rose-500 { border-color: #f43f5e; }
+    .bg-amber-600 { background-color: #d97706; }
+    /* Vivid bright green for Completed rows & modal */
+    tr.cq-row-completed {
+      background-color: #86efac !important;
+      color: #052e16;
+    }
+    tr.cq-row-completed:hover {
+      background-color: #4ade80 !important;
+    }
+    .cq-modal-completed {
+      background-color: #dcfce7 !important;
+      border-color: #16a34a !important;
+    }
+    .cq-modal-completed .cq-modal-header {
+      background-color: #86efac !important;
+      border-bottom-color: #22c55e !important;
+    }
+    .cq-modal-completed .cq-modal-tabs {
+      background-color: #bbf7d0 !important;
+      border-bottom-color: #22c55e !important;
+    }
+    .cq-modal-completed .cq-modal-body {
+      background-color: #dcfce7 !important;
+    }
+    .cq-modal-body { overscroll-behavior: contain; }
+    .cq-invoice-highlight {
+      font-size: 1rem;
+      line-height: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+    }
+    .cq-swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease;
+    }
+    .cq-swatch-btn:not(:disabled):hover { transform: scale(1.12); }
+    .cq-swatch-btn.is-selected {
+      border-color: #0f172a;
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #0f172a;
+    }
+    .cq-swatch-btn:disabled {
+      opacity: 0.22;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0 flex items-center gap-2">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 truncate">CQ Manager</h1>
+          <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+            v1.1
+          </span>
+        </div>
+      </div>
+
+      <!-- Center/Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap justify-end">
+        <!-- Server Sync Status Pill -->
+        <span id="syncStatusPill" title="Real-time synchronization with the local server" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-emerald-50 text-emerald-700 border-emerald-200">
+          <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="syncStatusText">Real-time</span>
+        </span>
+
+        <!-- Daily Update Status Pill -->
+        <button id="btnDailyStatus" type="button" title="Daily update status" class="hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border bg-rose-50 text-rose-700 border-rose-200 cursor-pointer">
+          <span id="dailyStatusDot" class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span id="dailyStatusText">Outdated</span>
+        </button>
+
+        <!-- Year Selector -->
+        <div class="flex items-center gap-1.5 bg-slate-100 rounded-lg px-2.5 py-1.5 border border-slate-200">
+          <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-500"></i>
+          <select id="yearSelector" aria-label="Fiscal year" class="bg-transparent text-xs font-semibold text-slate-700 focus:outline-none cursor-pointer"></select>
+        </div>
+
+        <!-- Authenticated Collaborator (Locked) -->
+        <div class="flex items-center gap-2 bg-slate-100 rounded-lg px-2.5 py-1.5 border border-slate-200">
+          <span id="activeUserColorDot" class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: #2563eb;"></span>
+          <span class="text-xs text-slate-500 hidden sm:inline">User:</span>
+          <span id="activeUserName" class="text-xs font-semibold text-slate-800">—</span>
+          <button id="btnLogout" type="button" title="Sign out" class="ml-1 pl-2 border-l border-slate-300 text-xs font-semibold text-rose-600 hover:text-rose-700 cursor-pointer">
+            Sign out
+          </button>
+        </div>
+
+        <!-- Primary Action: Import -->
+        <button id="btnQuickImport" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-medium shadow-sm transition cursor-pointer">
+          <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Import Billing</span>
+          <span class="sm:hidden">Import</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 border-t border-slate-100 flex items-center justify-between gap-4 overflow-x-auto">
+      <nav class="flex items-center gap-1 sm:gap-2" aria-label="Main navigation">
+        <button data-tab="dashboard" class="tab-btn px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer border-blue-600 text-blue-600">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          Dashboard &amp; Invoices
+        </button>
+        <button data-tab="import" class="tab-btn px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer border-transparent text-slate-500 hover:text-slate-800">
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+          Daily Update
+        </button>
+        <button data-tab="progress" class="tab-btn px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer border-transparent text-slate-500 hover:text-slate-800">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          Sending Progress
+        </button>
+        <button data-tab="history" class="tab-btn px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer border-transparent text-slate-500 hover:text-slate-800">
+          <i data-lucide="history" class="w-4 h-4"></i>
+          Import History
+        </button>
+        <button data-tab="settings" class="tab-btn px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer border-transparent text-slate-500 hover:text-slate-800">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+          Team &amp; Settings
+        </button>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-2 py-1.5">
+        <button id="btnExportExcel" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          Export Excel (.csv)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- FILE PROTOCOL WARNING -->
+    <div id="fileProtocolWarning" class="hidden rounded-xl p-4 border-2 border-rose-500 bg-rose-50 text-rose-900 text-xs sm:text-sm space-y-1">
+      <div class="font-bold text-rose-700">Warning: you opened the file directly from the folder (file://)!</div>
+      <p>To connect to the server and sync in real time with other computers, close this tab and open it in your browser at: <strong class="underline">http://localhost:8080</strong> (or the server IP on the network).</p>
+    </div>
+
+    <!-- ==================== TAB 1: DASHBOARD & NOTES ==================== -->
+    <section id="tab-dashboard" class="tab-panel space-y-5 animate-fade-in">
+      <!-- Daily Reminder Banner -->
+      <div id="dailyAlertBanner" class="rounded-xl p-3.5 border bg-rose-50 border-rose-200 text-rose-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start sm:items-center gap-3">
+          <div id="dailyAlertIconBox" class="p-2 rounded-lg bg-rose-100 text-rose-700 shrink-0">
+            <i data-lucide="bell-ring" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <p id="dailyAlertTitle" class="text-sm font-semibold">Outdated data</p>
+            <p id="dailyAlertDesc" class="text-xs opacity-90"></p>
+          </div>
+        </div>
+        <button id="btnBannerImport" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/90 hover:bg-white shadow-sm border border-black/10 transition self-start sm:self-center cursor-pointer">
+          Import now
+        </button>
+      </div>
+
+      <!-- Search & Collapsible Filters Card -->
+      <div class="bg-white rounded-xl border border-slate-200 p-3.5 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <!-- Smart Search -->
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="searchInput" type="text" placeholder="Search invoice, order, PO, code, part, client or assignee..." class="w-full pl-9 pr-9 py-2 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition">
+            <button id="btnClearSearch" type="button" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Toggle Filters Button -->
+          <button id="btnToggleFilters" type="button" class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer shrink-0">
+            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-slate-600"></i>
+            <span>Filters</span>
+            <span id="activeFiltersBadge" class="hidden px-1.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-600 text-white tabular-nums">0</span>
+          </button>
+        </div>
+
+        <!-- Hidden Filters Panel -->
+        <div id="filtersPanel" class="hidden pt-2 border-t border-slate-100 space-y-3 animate-fade-in">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer text-xs font-medium text-slate-700 select-none">
+              <input id="filterNotCertified" type="checkbox" class="rounded text-blue-600 focus:ring-blue-500">
+              <span>Only uncertified</span>
+            </label>
+            <button id="btnResetFilters" type="button" class="px-3 py-1.5 text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition inline-flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              Clear Filters
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Day (Billing)</label>
+              <select id="filterDay" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+                <option value="">All days</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Month (Billing)</label>
+              <select id="filterMonth" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+                <option value="">All months</option>
+                <option value="01">January</option>
+                <option value="02">February</option>
+                <option value="03">March</option>
+                <option value="04">April</option>
+                <option value="05">May</option>
+                <option value="06">June</option>
+                <option value="07">July</option>
+                <option value="08">August</option>
+                <option value="09">September</option>
+                <option value="10">October</option>
+                <option value="11">November</option>
+                <option value="12">December</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Year (Billing)</label>
+              <select id="filterYear" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+                <option value="">All years</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">QC Status</label>
+              <select id="filterStatus" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+                <option value="">All statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In progress">In progress</option>
+                <option value="Completed">Completed</option>
+                <option value="Canceled">Canceled</option>
+                <option value="Certificate not required">Certificate not required</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Assignee</label>
+              <select id="filterAssignee" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"></select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Client</label>
+              <select id="filterClient" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"></select>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Invoice Date</label>
+              <input id="filterInvoiceDate" type="date" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-medium text-slate-500 mb-1">Sent Date</label>
+              <input id="filterSentDate" type="date" class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Card -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-4 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/60">
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm font-semibold text-slate-800">Invoiced Items &amp; Certification</h2>
+            <span id="tableCountBadge" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 tabular-nums">0</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-md px-2 py-1 text-xs">
+              <span class="text-slate-500">Show:</span>
+              <select id="pageSizeSelect" aria-label="Items per page" class="bg-transparent font-semibold text-slate-800 focus:outline-none cursor-pointer">
+                <option value="1">1</option>
+                <option value="10" selected>10</option>
+                <option value="20">20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+                <option value="ALL">All</option>
+              </select>
+            </div>
+            <button id="btnSortOrder" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium transition cursor-pointer">
+              <i data-lucide="arrow-up-down" class="w-3.5 h-3.5"></i>
+              <span id="sortOrderLabel">Billing: Newest first</span>
+            </button>
+            <button id="btnNewManualItem" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-medium shadow-sm transition cursor-pointer">
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              New Record
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                <th class="py-2.5 p-0 w-1.5"></th>
+                <th class="py-2.5 px-2.5">QC Status</th>
+                <th class="py-2.5 px-2.5">Invoice / Date</th>
+                <th class="py-2.5 px-2.5">Order / Item / PO</th>
+                <th class="py-2.5 px-2.5">Code &amp; Part</th>
+                <th class="py-2.5 px-2 hidden xl:table-cell">Alloy</th>
+                <th class="py-2.5 px-2 text-right">Qty</th>
+                <th class="py-2.5 px-2.5">Client</th>
+                <th class="py-2.5 px-2.5">Assignee / Dates</th>
+                <th class="py-2.5 px-2.5">QC Notes</th>
+                <th class="py-2.5 pl-2 pr-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="itemsTableBody" class="divide-y divide-slate-100 text-xs"></tbody>
+          </table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="tableEmptyState" class="py-12 px-4 text-center hidden">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="inbox" class="w-6 h-6"></i>
+          </div>
+          <p class="text-sm font-semibold text-slate-700">No records found</p>
+        </div>
+
+        <!-- Pagination Bar -->
+        <div id="paginationBar" class="px-4 py-3 border-t border-slate-200 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="paginationInfo" class="text-slate-600 font-medium tabular-nums">Showing 0 of 0</span>
+          <div id="paginationButtons" class="flex items-center gap-1 flex-wrap"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DAILY IMPORT ==================== -->
+    <section id="tab-import" class="tab-panel space-y-5 animate-fade-in hidden">
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="text-base font-bold text-slate-900">Daily Billing Import</h2>
+          <button id="btnLoadSampleImport" type="button" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition cursor-pointer">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Try with Sample
+          </button>
+        </div>
+
+        <!-- Dropzone -->
+        <div id="importDropzone" class="border-2 border-dashed border-slate-300 hover:border-blue-400 bg-slate-50/70 hover:bg-blue-50/30 rounded-xl p-6 text-center transition cursor-pointer">
+          <input id="importFileInput" type="file" accept=".csv,.txt,.html,.htm,.xml" class="hidden">
+          <div class="w-11 h-11 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mx-auto mb-2.5">
+            <i data-lucide="file-up" class="w-5 h-5"></i>
+          </div>
+          <p class="text-sm font-semibold text-slate-800">Select or drag a file</p>
+          <p class="text-xs text-slate-500 mt-1">CSV, TXT, HTML or XML</p>
+        </div>
+
+        <!-- Or Paste Raw Data -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="importRawText" class="text-xs font-semibold text-slate-700">Paste data (CSV / text):</label>
+            <button id="btnParseRawText" type="button" class="px-3 py-1 rounded-md bg-slate-800 hover:bg-slate-900 text-white text-xs font-medium transition cursor-pointer">
+              Analyze Data
+            </button>
+          </div>
+          <textarea id="importRawText" rows="5" placeholder="INVOICE NO;INVOICE DATE;ORDER;PURCHASE ORDER;ORDER ITEM;ITEM CODE;DESCRIPTION;ALLOY;ORDERED QTY;INVOICED QTY;REFERENCE;CLIENT;ORDER NOTES" class="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500"></textarea>
+        </div>
+      </div>
+
+      <!-- Import Preview Panel -->
+      <div id="importPreviewSection" class="hidden bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4 animate-fade-in">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Import Preview</h3>
+            <p id="importFileNameLabel" class="text-xs text-slate-500"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btnCancelImportPreview" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer">
+              Cancel
+            </button>
+            <button id="btnConfirmImport" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+              Confirm Import
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Counters -->
+        <div id="importSummaryCards" class="grid grid-cols-2 sm:grid-cols-5 gap-3"></div>
+
+        <!-- Isolated Duplicates Comparison Section & Filter Toggle -->
+        <div id="importDuplicateAlert" class="hidden p-3.5 rounded-xl bg-rose-50/70 border border-rose-200 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs text-rose-900">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600 shrink-0"></i>
+              <span><strong>Isolated Comparison of Duplicates / Existing Records</strong> (Original vs. Imported)</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-900 cursor-pointer">
+                <input id="chkOnlyDuplicatesPreview" type="checkbox" class="rounded text-rose-600">
+                Show only duplicate invoices
+              </label>
+              <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 cursor-pointer">
+                <input id="chkIncludeDuplicates" type="checkbox" class="rounded text-amber-600">
+                Import duplicates anyway
+              </label>
+            </div>
+          </div>
+          <div id="importDuplicatesSideBySide" class="space-y-2 max-h-64 overflow-y-auto custom-scrollbar"></div>
+        </div>
+
+        <!-- Preview Table -->
+        <div class="overflow-x-auto max-h-96 custom-scrollbar border border-slate-200 rounded-lg">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead class="bg-slate-50 sticky top-0 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500">
+              <tr>
+                <th class="py-2 px-3">Classification</th>
+                <th class="py-2 px-3">INVOICE NO.</th>
+                <th class="py-2 px-3">ORDER</th>
+                <th class="py-2 px-3">PURCHASE ORDER</th>
+                <th class="py-2 px-3">ORDER ITEM</th>
+                <th class="py-2 px-3">ITEM CODE</th>
+                <th class="py-2 px-3">DESCRIPTION</th>
+                <th class="py-2 px-3 text-right">INVOICED QTY</th>
+                <th class="py-2 px-3">CLIENT</th>
+              </tr>
+            </thead>
+            <tbody id="importPreviewBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SENDING PROGRESS (NEW) ==================== -->
+    <section id="tab-progress" class="tab-panel space-y-5 animate-fade-in hidden">
+      <!-- Overall Progress -->
+      <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Certificate Sending Progress</h2>
+          </div>
+          <div id="progressOverallBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-700 border border-blue-200 tabular-nums">
+            0% complete
+          </div>
+        </div>
+        <div class="cq-progress-track">
+          <div id="progressOverallBar" class="cq-progress-fill bg-emerald-500" style="width: 0%;"></div>
+        </div>
+        <div id="progressOverallStats" class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs"></div>
+      </div>
+
+      <!-- Progress by Collaborator & by NF -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <!-- By Collaborator -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">By Collaborator</h3>
+          <div id="progressByCollabList" class="space-y-3"></div>
+        </div>
+
+        <!-- By NF -->
+        <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900">Control by Invoice (billing order)</h3>
+            <select id="progressInvoiceFilter" class="px-2.5 py-1 text-xs border border-slate-200 rounded-lg bg-slate-50">
+              <option value="pending">With pending certificates</option>
+              <option value="all">All invoices</option>
+              <option value="done">100% sent</option>
+            </select>
+          </div>
+          <div id="progressByInvoiceList" class="space-y-2.5 max-h-96 overflow-y-auto custom-scrollbar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: IMPORT HISTORY ==================== -->
+    <section id="tab-history" class="tab-panel space-y-5 animate-fade-in hidden">
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+          <h2 class="text-base font-bold text-slate-900">Import History</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold uppercase text-slate-500">
+                <th class="py-2.5 px-4">Date / Time</th>
+                <th class="py-2.5 px-4">User</th>
+                <th class="py-2.5 px-4">File / Source</th>
+                <th class="py-2.5 px-4 text-right">Invoices</th>
+                <th class="py-2.5 px-4 text-right">New Items</th>
+                <th class="py-2.5 px-4 text-right">Existing</th>
+                <th class="py-2.5 px-4 text-right">Duplicates</th>
+                <th class="py-2.5 px-4 text-right">Discrepancies</th>
+              </tr>
+            </thead>
+            <tbody id="importHistoryBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: SETTINGS & TEAM ==================== -->
+    <section id="tab-settings" class="tab-panel space-y-5 animate-fade-in hidden">
+      <div class="max-w-2xl">
+        <!-- Collaborators Config -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-base font-bold text-slate-900">Team &amp; Colors</h2>
+            <button id="btnAddCollaborator" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+              Add Person
+            </button>
+          </div>
+          <div id="collaboratorsConfigList" class="space-y-2.5"></div>
+          <button id="btnSaveCollaborators" type="button" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+            Save Team and Colors
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ITEM DETAIL / EDIT DRAWER MODAL ==================== -->
+  <div id="itemModalBackdrop" class="fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-3 sm:p-6 hidden">
+    <div id="itemModalCard" class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
+      <!-- Modal Header -->
+      <div class="cq-modal-header px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="modalColorBar" class="w-2.5 h-8 rounded-full shrink-0"></span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="modalTitle" class="text-base font-bold text-slate-900"></h3>
+              <span id="modalStatusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold"></span>
+            </div>
+            <p id="modalSubtitle" class="text-xs text-slate-500 truncate mt-0.5"></p>
+          </div>
+        </div>
+        <button id="btnCloseModal" type="button" title="Close" aria-label="Close" style="color: #000000;" class="w-9 h-9 rounded-lg bg-white border border-slate-400 hover:bg-slate-100 flex items-center justify-center font-extrabold shadow-sm transition cursor-pointer shrink-0">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Internal Tabs -->
+      <div class="cq-modal-tabs px-5 border-b border-slate-200 bg-slate-50/70 flex items-center gap-2">
+        <button id="modalTabDetails" type="button" class="px-3 py-2 text-xs font-semibold cq-modal-tab-active transition cursor-pointer">
+          Details &amp; QC
+        </button>
+        <button id="modalTabCopy" type="button" class="px-3 py-2 text-xs font-semibold cq-modal-tab-inactive transition flex items-center gap-1.5 cursor-pointer">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          Standard Summary (Copy)
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="cq-modal-body flex-1 overflow-y-auto p-5 space-y-5 custom-scrollbar">
+        <!-- PANEL 1: DETAILS & CQ -->
+        <div id="modalPanelDetails" class="space-y-5">
+          <!-- Concurrency Warning -->
+          <div id="modalConcurrencyAlert" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex items-center gap-3">
+            <i data-lucide="lock" class="w-4 h-4 text-amber-600 shrink-0"></i>
+            <p class="text-xs text-amber-900 font-semibold" id="modalConcurrencyTitle"></p>
+          </div>
+
+          <!-- Quick Workflow Actions -->
+          <div id="modalWorkflowActions" class="flex flex-wrap items-center gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200"></div>
+
+          <!-- Two Columns -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <!-- Billing / Original Fields -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Billing Data</h4>
+              <div class="grid grid-cols-2 gap-2.5 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <div><span class="text-slate-400 block text-[11px]">INVOICE NO.</span><strong id="detInvoiceNumber" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400 block text-[11px]">INVOICE DATE</span><strong id="detInvoiceDate" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400 block text-[11px]">ORDER</span><strong id="detOrderNumber" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400 block text-[11px]">ORDER ITEM</span><strong id="detOrderItem" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400 block text-[11px]">PURCHASE ORDER</span><strong id="detPurchaseOrder" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400 block text-[11px]">ITEM CODE</span><strong id="detItemCode" class="text-slate-800"></strong></div>
+                <div class="col-span-2"><span class="text-slate-400 block text-[11px]">DESCRIPTION</span><strong id="detDescription" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400 block text-[11px]">ALLOY</span><strong id="detAlloy" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400 block text-[11px]">REFERENCE</span><strong id="detReference" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400 block text-[11px]">ORDERED QTY</span><strong id="detOrderedQty" class="text-slate-800"></strong></div>
+                <div><span class="text-slate-400 block text-[11px]">INVOICED QTY</span><strong id="detInvoicedQty" class="text-slate-800"></strong></div>
+                <div class="col-span-2"><span class="text-slate-400 block text-[11px]">CLIENT</span><strong id="detClient" class="text-slate-800"></strong></div>
+                <div class="col-span-2"><span class="text-slate-400 block text-[11px]">ORDER NOTES</span><p id="detOrderNotes" class="text-slate-700 mt-0.5"></p></div>
+              </div>
+            </div>
+
+            <!-- CQ Independent Fields -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Quality Control</h4>
+              <div class="space-y-3 bg-white p-3.5 rounded-xl border border-slate-200 text-xs">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-medium text-slate-500 mb-1">Assignee (Change)</label>
+                    <select id="editAssignee" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-slate-800 font-medium focus:outline-none focus:border-blue-500 cursor-pointer"></select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-medium text-slate-500 mb-1">READY</label>
+                    <select id="editReady" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+                      <option value="">Not set</option>
+                      <option value="OK">OK</option>
+                      <option value="READY">READY</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-medium text-slate-500 mb-1">Start Date</label>
+                    <input id="editStartDate" type="date" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-medium text-slate-500 mb-1">Sent Date</label>
+                    <input id="editSentDate" type="date" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-[11px] font-medium text-slate-500 mb-1">QC Note</label>
+                  <div class="flex flex-wrap gap-1.5 mb-2">
+                    <button type="button" data-quick-obs="NO HEAT NO." class="quick-obs-btn px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 cursor-pointer">+ NO HEAT NO.</button>
+                    <button type="button" data-quick-obs="ALLOY 999" class="quick-obs-btn px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 cursor-pointer">+ ALLOY 999</button>
+                    <button type="button" data-quick-obs="READY" class="quick-obs-btn px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 cursor-pointer">+ READY</button>
+                    <button type="button" data-quick-obs="CERT. NOT SENT" class="quick-obs-btn px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-[11px] font-medium text-slate-700 cursor-pointer">+ CERT. NOT SENT</button>
+                  </div>
+                  <textarea id="editQcNotes" rows="2" placeholder="QC-specific notes..." class="w-full p-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"></textarea>
+                </div>
+
+                <div id="editReasonContainer">
+                  <label class="block text-[11px] font-medium text-slate-500 mb-1">Reason for Cancellation / Non-Certification</label>
+                  <input id="editReason" type="text" placeholder="Recorded justification..." class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+                </div>
+
+                <div class="flex justify-end pt-1">
+                  <button id="btnSaveItemDetails" type="button" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold shadow-sm transition cursor-pointer">
+                    Save Changes
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audit Trail / History -->
+          <div class="space-y-2.5">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">History</h4>
+            <div class="border border-slate-200 rounded-xl overflow-hidden">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500">
+                  <tr>
+                    <th class="py-2 px-3">Date / Time</th>
+                    <th class="py-2 px-3">Action</th>
+                    <th class="py-2 px-3">User</th>
+                    <th class="py-2 px-3">Detail</th>
+                  </tr>
+                </thead>
+                <tbody id="modalHistoryBody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: STANDARD COPY SUMMARY -->
+        <div id="modalPanelCopy" class="hidden space-y-4 animate-fade-in">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+            <div id="copySpecialCodeWrap">
+              <label for="copySpecialCode" class="block text-[11px] font-semibold text-slate-600 mb-1">Special Code (used for clients with their own code)</label>
+              <input id="copySpecialCode" type="text" placeholder="e.g. 3134815" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+            </div>
+            <div>
+              <label for="copyRefOverride" class="block text-[11px] font-semibold text-slate-600 mb-1">Reference / Old Code (optional)</label>
+              <input id="copyRefOverride" type="text" placeholder="Leave empty if none" class="w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500">
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Standard Summary</span>
+              <button id="btnCopyStandardSummary" type="button" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                Copy Summary
+              </button>
+            </div>
+            <pre id="copyStandardPreview" class="cq-copy-box select-all"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== DUPLICATE NF SPAM ALERT MODAL ==================== -->
+  <div id="duplicateSpamBackdrop" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl spam-alert-box w-full max-w-3xl p-5 space-y-4 animate-fade-in">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 rounded-xl bg-rose-100 text-rose-600 shrink-0">
+            <i data-lucide="alert-octagon" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded bg-rose-600 text-white text-[11px] font-bold uppercase tracking-wider mb-1">DUPLICATE WARNING</span>
+            <h3 id="duplicateSpamTitle" class="text-base font-bold text-slate-900">Duplicate Invoices Detected!</h3>
+          </div>
+        </div>
+        <button id="btnCloseDuplicateSpam" type="button" aria-label="Close" style="color: #000000;" class="p-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <p id="duplicateSpamDesc" class="text-xs text-slate-700"></p>
+
+      <div id="duplicateSpamList" class="max-h-48 overflow-y-auto custom-scrollbar border border-rose-200 bg-rose-50/40 rounded-xl p-3 space-y-1.5 text-xs"></div>
+
+      <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+        <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+          <input id="chkSpamIncludeDups" type="checkbox" class="rounded text-rose-600">
+          Import duplicates anyway
+        </label>
+        <button id="btnAcknowledgeSpam" type="button" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
+          Got it
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2-STEP IMPORT CONFIRMATION MODAL ==================== -->
+  <div id="twoStepImportBackdrop" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-5 space-y-4 animate-fade-in">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span id="twoStepBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700">Step 1 of 2</span>
+          <h3 id="twoStepTitle" class="text-base font-bold text-slate-900">Import Review</h3>
+        </div>
+        <button id="btnTwoStepClose" type="button" aria-label="Close" style="color: #000000;" class="p-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <div id="twoStepBody" class="space-y-3 text-xs text-slate-700"></div>
+
+      <div id="twoStepCheckWrap" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200">
+        <label class="inline-flex items-center gap-2 text-xs font-semibold text-amber-900 cursor-pointer">
+          <input id="chkTwoStepFinal" type="checkbox" class="rounded text-emerald-600">
+          <span>I confirm that I have reviewed the invoices and want to update the system</span>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btnTwoStepCancel" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer">
+          Cancel
+        </button>
+        <button id="btnTwoStepNext" type="button" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
+          Proceed to Step 2
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JUSTIFICATION / CONFIRMATION MODAL ==================== -->
+  <div id="actionModalBackdrop" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md p-5 space-y-4 animate-fade-in">
+      <div class="flex items-start gap-3">
+        <div id="actionModalIcon" class="p-2 rounded-xl bg-amber-100 text-amber-600 shrink-0">
+          <i data-lucide="alert-circle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="actionModalTitle" class="text-base font-bold text-slate-900"></h3>
+          <p id="actionModalDesc" class="text-xs text-slate-600 mt-1"></p>
+        </div>
+      </div>
+      <div id="actionModalInputWrap" class="hidden">
+        <label id="actionModalInputLabel" class="block text-xs font-semibold text-slate-700 mb-1">Justification</label>
+        <textarea id="actionModalInput" rows="3" placeholder="Enter the reason..." class="w-full p-2.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500"></textarea>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="btnActionModalCancel" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 cursor-pointer">
+          Cancel
+        </button>
+        <button id="btnActionModalConfirm" type="button" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NEW MANUAL RECORD MODAL ==================== -->
+  <div id="newRecordModalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-2xl p-5 space-y-4 animate-fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h3 class="text-base font-bold text-slate-900">Register New Invoiced Item</h3>
+        <button id="btnCloseNewRecord" type="button" aria-label="Close" style="color: #000000;" class="p-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 cursor-pointer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <form id="newRecordForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">INVOICE NO. *</label>
+          <input name="invoiceNumber" required placeholder="e.g. 67320" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">INVOICE DATE *</label>
+          <input name="invoiceDate" type="date" required class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">ORDER *</label>
+          <input name="orderNumber" required placeholder="e.g. 240" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">PURCHASE ORDER *</label>
+          <input name="purchaseOrder" required placeholder="e.g. 4504261900" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">ORDER ITEM *</label>
+          <input name="orderItem" required placeholder="e.g. 1" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">ITEM CODE *</label>
+          <input name="itemCode" required placeholder="e.g. 800610003" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block font-medium text-slate-700 mb-1">DESCRIPTION *</label>
+          <input name="description" required placeholder="e.g. FORGED FLANGE DN 50" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">ALLOY</label>
+          <input name="alloy" placeholder="e.g. AISI 316L" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">ORDERED QTY</label>
+          <input name="orderedQty" type="number" min="1" value="10" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">INVOICED QTY *</label>
+          <input name="invoicedQty" type="number" min="1" required value="10" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">REFERENCE</label>
+          <input name="reference" placeholder="e.g. REF-A12" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div class="sm:col-span-3">
+          <label class="block font-medium text-slate-700 mb-1">CLIENT *</label>
+          <input name="client" required placeholder="Client name" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div class="sm:col-span-3">
+          <label class="block font-medium text-slate-700 mb-1">ORDER NOTES</label>
+          <input name="orderNotes" placeholder="Commercial or manufacturing notes" class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg">
+        </div>
+        <div class="sm:col-span-3 flex justify-end gap-2 pt-2">
+          <button id="btnCancelNewRecord" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer">Cancel</button>
+          <button type="submit" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold cursor-pointer">Register Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIN OVERLAY ==================== -->
+  <div id="loginOverlay" class="fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-[1px] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-sm p-6 space-y-5 animate-fade-in">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center shadow-sm shrink-0">
+          <i data-lucide="lock" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h2 class="text-base font-bold text-slate-900">CQ Manager — Login</h2>
+          <p class="text-xs text-slate-500">Sign in with your collaborator name and password</p>
+        </div>
+      </div>
+
+      <form id="loginForm" class="space-y-3.5 text-xs">
+        <div>
+          <label for="loginUsername" class="block font-semibold text-slate-700 mb-1">User (Name)</label>
+          <input id="loginUsername" type="text" required autocomplete="username" placeholder="e.g. Analista 1"
+            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+        </div>
+        <div>
+          <label for="loginPassword" class="block font-semibold text-slate-700 mb-1">Password</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Enter your password"
+            class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500">
+        </div>
+        <div id="loginError" class="hidden p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-medium"></div>
+        <button id="btnLoginSubmit" type="submit"
+          class="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm transition cursor-pointer">
+          Sign in
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <script>
+    (() => {
+      const LOCAL_PREFS_KEY = 'cq_manager_local_prefs_v1';
+      let serverVersion = 0;
+      let isSaving = false;
+      let isFetchingState = false;
+
+      const DEFAULT_COLLABORATORS = [
+        { id: 'c1', name: 'Analyst 1', color: '#2563eb' },
+        { id: 'c2', name: 'Analyst 2', color: '#7c3aed' },
+        { id: 'c3', name: 'Collaborator 3', color: '#ea580c' }
+      ];
+
+      const SIMPLE_PALETTE = [
+        { hex: '#2563eb', label: 'Blue' },
+        { hex: '#7c3aed', label: 'Purple' },
+        { hex: '#ea580c', label: 'Orange' },
+        { hex: '#db2777', label: 'Pink' },
+        { hex: '#0891b2', label: 'Cyan' },
+        { hex: '#ca8a04', label: 'Yellow' },
+        { hex: '#4f46e5', label: 'Indigo' },
+        { hex: '#dc2626', label: 'Red' },
+        { hex: '#0d9488', label: 'Turquoise' },
+        { hex: '#64748b', label: 'Gray' }
+      ];
+
+      function getInitialData() {
+        return {
+          activeYear: 'ALL',
+          years: ['2027'],
+          activeUserId: 'c1',
+          deadlineTime: '10:00',
+          collaborators: JSON.parse(JSON.stringify(DEFAULT_COLLABORATORS)),
+          items: [],
+          importHistory: []
+        };
+      }
+
+      let state = loadState();
+      let currentTab = 'dashboard';
+      let currentModalItemId = null;
+      let pendingImportAnalysis = null;
+      let pendingActionCallback = null;
+      let sortOrderDesc = true;
+      let twoStepStage = 1;
+      let currentPage = 1;
+      let pageSize = 10;
+
+      function refreshIcons() {
+        if (typeof lucide !== 'undefined' && lucide.createIcons) {
+          lucide.createIcons();
+        }
+      }
+
+      let isAuthenticated = false;
+      let sseSource = null;
+      let pollingTimer = null;
+
+      function loadLocalPrefs() {
+        try {
+          const raw = localStorage.getItem(LOCAL_PREFS_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) { /* ignore */ }
+        return {};
+      }
+
+      function saveLocalPrefs() {
+        try {
+          localStorage.setItem(LOCAL_PREFS_KEY, JSON.stringify({
+            activeYear: state.activeYear
+          }));
+        } catch (e) { /* ignore */ }
+      }
+
+      function loadState() {
+        const init = getInitialData();
+        const prefs = loadLocalPrefs();
+        if (prefs.activeYear) init.activeYear = prefs.activeYear;
+        return init;
+      }
+
+      function stopRealtimeSync() {
+        if (sseSource) {
+          sseSource.close();
+          sseSource = null;
+        }
+        if (pollingTimer) {
+          clearInterval(pollingTimer);
+          pollingTimer = null;
+        }
+      }
+
+      function showLoginOverlay(errorMsg = '') {
+        const overlay = document.getElementById('loginOverlay');
+        const errEl = document.getElementById('loginError');
+        if (overlay) overlay.classList.remove('hidden');
+        if (errEl) {
+          if (errorMsg) {
+            errEl.textContent = errorMsg;
+            errEl.classList.remove('hidden');
+          } else {
+            errEl.classList.add('hidden');
+          }
+        }
+        refreshIcons();
+        setTimeout(() => document.getElementById('loginUsername')?.focus(), 50);
+      }
+
+      function hideLoginOverlay() {
+        document.getElementById('loginOverlay')?.classList.add('hidden');
+        document.getElementById('loginError')?.classList.add('hidden');
+      }
+
+      function handleUnauthorized(msg = '') {
+        isAuthenticated = false;
+        stopRealtimeSync();
+        state.items = [];
+        state.importHistory = [];
+        renderTable();
+        setSyncStatus('err', 'Not authenticated');
+        showLoginOverlay(msg);
+      }
+
+      function setSyncStatus(mode, text) {
+        const pill = document.getElementById('syncStatusPill');
+        const dot = document.getElementById('syncStatusDot');
+        const label = document.getElementById('syncStatusText');
+        if (!pill || !dot || !label) return;
+        if (mode === 'ok') {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-emerald-50 text-emerald-700 border-emerald-200';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        } else if (mode === 'sync') {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-blue-50 text-blue-700 border-blue-200';
+          dot.className = 'w-2 h-2 rounded-full bg-blue-500';
+        } else {
+          pill.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-rose-50 text-rose-700 border-rose-200';
+          dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        }
+        label.textContent = text;
+      }
+
+      async function apiRequest(url, method = 'GET', payload = null) {
+        const sep = url.includes('?') ? '&' : '?';
+        const finalUrl = method === 'GET' ? `${url}${sep}t=${Date.now()}` : url;
+        const opts = {
+          method,
+          cache: 'no-store',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' }
+        };
+        if (payload !== null) opts.body = JSON.stringify(payload);
+        const res = await fetch(finalUrl, opts);
+        if (res.status === 401 && url !== '/api/login') {
+          handleUnauthorized('Session expired. Please sign in again.');
+          const err = new Error('HTTP 401');
+          err.status = 401;
+          throw err;
+        }
+        if (!res.ok) {
+          let errMsg = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson && errJson.error) errMsg = errJson.error;
+          } catch (e) { /* ignore */ }
+          const err = new Error(errMsg);
+          err.status = res.status;
+          throw err;
+        }
+        return await res.json();
+      }
+
+      function applyServerState(data) {
+        if (!data) return;
+        serverVersion = Number(data.version || 0);
+        state.years = Array.isArray(data.years) && data.years.length ? data.years : ['2027'];
+        state.deadlineTime = data.deadlineTime || '10:00';
+        state.collaborators = Array.isArray(data.collaborators) && data.collaborators.length
+          ? data.collaborators
+          : JSON.parse(JSON.stringify(DEFAULT_COLLABORATORS));
+        state.items = Array.isArray(data.items) ? data.items : [];
+        state.importHistory = Array.isArray(data.importHistory) ? data.importHistory : [];
+
+        if (data.currentUser && data.currentUser.id) {
+          state.activeUserId = data.currentUser.id;
+        } else if (!state.collaborators.some(c => c.id === state.activeUserId)) {
+          state.activeUserId = state.collaborators[0].id;
+        }
+      }
+
+      async function fetchServerState(silent = false) {
+        if (window.location.protocol === 'file:' || isFetchingState) return false;
+        isFetchingState = true;
+        try {
+          if (!silent) setSyncStatus('sync', 'Loading...');
+          const data = await apiRequest('/api/state', 'GET');
+          isAuthenticated = true;
+          hideLoginOverlay();
+          applyServerState(data);
+          setSyncStatus('ok', 'Real-time');
+          renderHeader();
+          if (currentTab === 'dashboard') renderTable();
+          if (currentTab === 'progress') renderProgressTab();
+          if (currentTab === 'history') renderImportHistory();
+          if (currentTab === 'settings' && !document.activeElement?.closest('#collaboratorsConfigList')) {
+            renderSettings();
+          }
+          return true;
+        } catch (err) {
+          if (err && err.status === 401) return false;
+          setSyncStatus('err', 'No connection');
+          if (!silent) showToast('Could not connect to the local server.', 'error');
+          return false;
+        } finally {
+          isFetchingState = false;
+        }
+      }
+
+      async function saveItemToServer(item) {
+        isSaving = true;
+        setSyncStatus('sync', 'Saving...');
+        try {
+          const res = await apiRequest(`/api/items/${encodeURIComponent(item.id)}`, 'PUT', item);
+          if (res && res.version) serverVersion = res.version;
+          setSyncStatus('ok', 'Real-time');
+        } catch (err) {
+          setSyncStatus('err', 'Save error');
+          showToast('Error saving item to the server! Check that the server is running.', 'error');
+        } finally {
+          isSaving = false;
+        }
+      }
+
+      async function createItemOnServer(item, extraYears = []) {
+        isSaving = true;
+        setSyncStatus('sync', 'Saving...');
+        try {
+          const res = await apiRequest('/api/items', 'POST', { item, years: extraYears });
+          if (res && res.version) serverVersion = res.version;
+          setSyncStatus('ok', 'Real-time');
+        } catch (err) {
+          setSyncStatus('err', 'Save error');
+          showToast('Error creating item on the server!', 'error');
+        } finally {
+          isSaving = false;
+        }
+      }
+
+      async function batchImportToServer(newItems, importRecord, extraYears = []) {
+        isSaving = true;
+        setSyncStatus('sync', 'Importing...');
+        try {
+          const res = await apiRequest('/api/items/batch', 'POST', {
+            items: newItems,
+            importRecord,
+            years: extraYears
+          });
+          if (res && res.version) serverVersion = res.version;
+          setSyncStatus('ok', 'Real-time');
+        } catch (err) {
+          setSyncStatus('err', 'Import error');
+          showToast('Error saving import to the server!', 'error');
+        } finally {
+          isSaving = false;
+        }
+      }
+
+      async function saveConfigToServer() {
+        isSaving = true;
+        setSyncStatus('sync', 'Saving...');
+        try {
+          const res = await apiRequest('/api/config', 'PUT', {
+            years: state.years,
+            deadlineTime: state.deadlineTime,
+            collaborators: state.collaborators
+          });
+          if (res && res.version) serverVersion = res.version;
+          setSyncStatus('ok', 'Real-time');
+        } catch (err) {
+          setSyncStatus('err', 'Save error');
+          showToast('Error saving settings to the server!', 'error');
+        } finally {
+          isSaving = false;
+        }
+      }
+
+      function saveState() {
+        saveLocalPrefs();
+      }
+
+      function nowFormatted() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      }
+
+      function todayIso() {
+        const d = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      }
+
+      function formatDateDisplay(iso) {
+        if (!iso) return '—';
+        const parts = iso.split('-');
+        if (parts.length !== 3) return iso;
+        return `${parts[2]}/${parts[1]}/${parts[0]}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function getActiveUser() {
+        return state.collaborators.find(c => c.id === state.activeUserId) || state.collaborators[0];
+      }
+
+      function hexToRgba(hex, alpha) {
+        const clean = String(hex || '').replace('#', '');
+        if (clean.length !== 6) return `rgba(226, 232, 240, ${alpha})`;
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function getCollabColor(collabId, collabName) {
+        const found = state.collaborators.find(c => c.id === collabId || c.name === collabName);
+        return found ? found.color : '#94a3b8';
+      }
+
+      function getCompositeKey(item) {
+        return [
+          String(item.invoiceNumber || '').trim(),
+          String(item.orderNumber || '').trim(),
+          String(item.purchaseOrder || '').trim(),
+          String(item.orderItem || '').trim(),
+          String(item.itemCode || '').trim()
+        ].join('|').toUpperCase();
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const colors = {
+          success: 'bg-emerald-600 text-white',
+          error: 'bg-rose-600 text-white',
+          warning: 'bg-amber-500 text-white',
+          info: 'bg-slate-800 text-white'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-xs font-medium flex items-center justify-between gap-3 animate-fade-in ${colors[type] || colors.info}`;
+        el.innerHTML = `<span>${escapeHtml(message)}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transition = 'opacity 0.2s';
+          setTimeout(() => el.remove(), 200);
+        }, 3200);
+      }
+
+      function getStatusBadgeClass(status) {
+        switch (status) {
+          case 'Pending': return 'bg-amber-50 text-amber-700 border border-amber-200';
+          case 'In progress': return 'bg-blue-50 text-blue-700 border border-blue-200';
+          case 'Completed': return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+          case 'Canceled': return 'bg-rose-50 text-rose-700 border border-rose-200';
+          case 'Certificate not required': return 'bg-slate-100 text-slate-700 border border-slate-300';
+          default: return 'bg-slate-100 text-slate-700 border border-slate-200';
+        }
+      }
+
+      function renderHeader() {
+        const yearSel = document.getElementById('yearSelector');
+        const allYears = Array.from(new Set([
+          ...state.years,
+          ...state.items.map(i => (i.invoiceDate || '').slice(0, 4) || i.year).filter(Boolean)
+        ])).sort();
+        yearSel.innerHTML = `<option value="ALL" ${state.activeYear === 'ALL' ? 'selected' : ''}>All years</option>` +
+          allYears.map(y =>
+            `<option value="${escapeHtml(y)}" ${y === state.activeYear ? 'selected' : ''}>${escapeHtml(y)}</option>`
+          ).join('');
+
+        const activeUser = getActiveUser();
+        const userNameEl = document.getElementById('activeUserName');
+        if (userNameEl) userNameEl.textContent = activeUser ? activeUser.name : '—';
+        document.getElementById('activeUserColorDot').style.backgroundColor = activeUser ? activeUser.color : '#2563eb';
+
+        renderDailyStatus();
+      }
+
+      function renderDailyStatus() {
+        const lastImp = state.importHistory[0];
+        const btn = document.getElementById('btnDailyStatus');
+        const dot = document.getElementById('dailyStatusDot');
+        const text = document.getElementById('dailyStatusText');
+        const banner = document.getElementById('dailyAlertBanner');
+
+        if (!lastImp) {
+          btn.className = 'hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border bg-rose-50 text-rose-700 border-rose-200 cursor-pointer';
+          dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+          text.textContent = 'No import';
+          banner.classList.remove('hidden');
+          banner.className = 'rounded-xl p-3.5 border bg-amber-50 border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          document.getElementById('dailyAlertIconBox').className = 'p-2 rounded-lg bg-amber-100 text-amber-700 shrink-0';
+          document.getElementById('dailyAlertTitle').textContent = 'Daily update pending';
+          document.getElementById('dailyAlertDesc').textContent = 'No imports recorded.';
+          return;
+        }
+
+        const lastDateStr = lastImp.isoTimestamp ? lastImp.isoTimestamp.slice(0, 10) : '';
+        const today = todayIso();
+        const now = new Date();
+        const isWeekday = now.getDay() !== 0 && now.getDay() !== 6;
+        const [dlH, dlM] = (state.deadlineTime || '10:00').split(':').map(Number);
+        const pastDeadline = now.getHours() > dlH || (now.getHours() === dlH && now.getMinutes() >= dlM);
+
+        if (lastDateStr === today) {
+          btn.className = 'hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border bg-emerald-50 text-emerald-700 border-emerald-200 cursor-pointer';
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+          text.textContent = `Updated (${lastImp.datetime})`;
+          banner.classList.add('hidden');
+        } else if (isWeekday && pastDeadline) {
+          btn.className = 'hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border bg-rose-50 text-rose-700 border-rose-200 cursor-pointer';
+          dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+          text.textContent = `Outdated (${lastImp.datetime})`;
+          banner.classList.remove('hidden');
+          banner.className = 'rounded-xl p-3.5 border bg-rose-50 border-rose-200 text-rose-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          document.getElementById('dailyAlertIconBox').className = 'p-2 rounded-lg bg-rose-100 text-rose-700 shrink-0';
+          document.getElementById('dailyAlertTitle').textContent = 'Outdated data';
+          document.getElementById('dailyAlertDesc').textContent = `Last: ${lastImp.datetime} (${lastImp.user}).`;
+        } else {
+          btn.className = 'hidden lg:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border bg-amber-50 text-amber-700 border-amber-200 cursor-pointer';
+          dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+          text.textContent = `Pending (${lastImp.datetime})`;
+          banner.classList.remove('hidden');
+          banner.className = 'rounded-xl p-3.5 border bg-amber-50 border-amber-200 text-amber-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+          document.getElementById('dailyAlertIconBox').className = 'p-2 rounded-lg bg-amber-100 text-amber-700 shrink-0';
+          document.getElementById('dailyAlertTitle').textContent = 'Daily update pending';
+          document.getElementById('dailyAlertDesc').textContent = `Last: ${lastImp.datetime} (${lastImp.user}).`;
+        }
+      }
+
+      function renderKPIs(allItems) {
+        const kpiEl = document.getElementById('kpiGrid');
+        if (!kpiEl) return;
+      }
+
+      function populateFilterOptions(allItems) {
+        const daySel = document.getElementById('filterDay');
+        const currentDay = daySel.value;
+        let dayOpts = `<option value="">All days</option>`;
+        for (let d = 1; d <= 31; d++) {
+          const dd = String(d).padStart(2, '0');
+          dayOpts += `<option value="${dd}" ${dd === currentDay ? 'selected' : ''}>${dd}</option>`;
+        }
+        daySel.innerHTML = dayOpts;
+
+        const yearSel = document.getElementById('filterYear');
+        const currentYear = yearSel.value;
+        const years = Array.from(new Set(allItems.map(i => (i.invoiceDate || '').slice(0, 4) || i.year).filter(Boolean))).sort();
+        yearSel.innerHTML = `<option value="">All years</option>` +
+          years.map(y => `<option value="${escapeHtml(y)}" ${y === currentYear ? 'selected' : ''}>${escapeHtml(y)}</option>`).join('');
+
+        const assigneeSel = document.getElementById('filterAssignee');
+        const currentAssignee = assigneeSel.value;
+        const names = Array.from(new Set([
+          ...state.collaborators.map(c => c.name),
+          ...allItems.map(i => i.assigneeName).filter(Boolean)
+        ]));
+        assigneeSel.innerHTML = `<option value="">All</option>` +
+          names.map(n => `<option value="${escapeHtml(n)}" ${n === currentAssignee ? 'selected' : ''}>${escapeHtml(n)}</option>`).join('');
+
+        const clientSel = document.getElementById('filterClient');
+        const currentClient = clientSel.value;
+        const clients = Array.from(new Set(allItems.map(i => i.client).filter(Boolean))).sort();
+        clientSel.innerHTML = `<option value="">All clients</option>` +
+          clients.map(cl => `<option value="${escapeHtml(cl)}" ${cl === currentClient ? 'selected' : ''}>${escapeHtml(cl)}</option>`).join('');
+      }
+
+      function updateFiltersBadge() {
+        const vals = [
+          document.getElementById('filterDay').value,
+          document.getElementById('filterMonth').value,
+          document.getElementById('filterYear').value,
+          document.getElementById('filterStatus').value,
+          document.getElementById('filterAssignee').value,
+          document.getElementById('filterClient').value,
+          document.getElementById('filterInvoiceDate').value,
+          document.getElementById('filterSentDate').value,
+          document.getElementById('filterNotCertified').checked ? '1' : ''
+        ];
+        const count = vals.filter(Boolean).length;
+        const badge = document.getElementById('activeFiltersBadge');
+        badge.textContent = count;
+        badge.classList.toggle('hidden', count === 0);
+      }
+
+      function getFilteredItems() {
+        const baseItems = (state.activeYear && state.activeYear !== 'ALL')
+          ? state.items.filter(i => ((i.invoiceDate || '').slice(0, 4) || i.year) === state.activeYear)
+          : state.items.slice();
+
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        const fDay = document.getElementById('filterDay').value;
+        const fMonth = document.getElementById('filterMonth').value;
+        const fYear = document.getElementById('filterYear').value;
+        const status = document.getElementById('filterStatus').value;
+        const assignee = document.getElementById('filterAssignee').value;
+        const client = document.getElementById('filterClient').value;
+        const emisDate = document.getElementById('filterInvoiceDate').value;
+        const sentDate = document.getElementById('filterSentDate').value;
+        const onlyNotCert = document.getElementById('filterNotCertified').checked;
+
+        const filtered = baseItems.filter(item => {
+          const dt = item.invoiceDate || '';
+          const parts = dt.split('-');
+          const yPart = parts[0] || item.year || '';
+          const mPart = parts[1] || '';
+          const dPart = parts[2] || '';
+
+          if (fYear && yPart !== fYear) return false;
+          if (fMonth && mPart !== fMonth) return false;
+          if (fDay && dPart !== fDay) return false;
+          if (status && item.status !== status) return false;
+          if (assignee && item.assigneeName !== assignee) return false;
+          if (client && item.client !== client) return false;
+          if (emisDate && item.invoiceDate !== emisDate) return false;
+          if (sentDate && item.sentDate !== sentDate) return false;
+          if (onlyNotCert && (item.status === 'Completed' || item.status === 'Canceled' || item.status === 'Certificate not required')) return false;
+          if (q) {
+            const haystack = [
+              item.invoiceNumber, item.orderNumber, item.purchaseOrder, item.orderItem,
+              item.itemCode, item.description, item.reference, item.client,
+              item.assigneeName, item.alloy, item.qcNotes
+            ].join(' ').toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          const da = a.invoiceDate || '';
+          const db = b.invoiceDate || '';
+          const cmpDate = sortOrderDesc ? db.localeCompare(da) : da.localeCompare(db);
+          if (cmpDate !== 0) return cmpDate;
+          const cmpNf = String(b.invoiceNumber || '').localeCompare(String(a.invoiceNumber || ''), undefined, { numeric: true });
+          if (cmpNf !== 0) return sortOrderDesc ? cmpNf : -cmpNf;
+          return String(a.orderItem || '').localeCompare(String(b.orderItem || ''), undefined, { numeric: true });
+        });
+
+        return filtered;
+      }
+
+      function renderPagination(totalItems) {
+        const infoEl = document.getElementById('paginationInfo');
+        const btnsEl = document.getElementById('paginationButtons');
+        if (!infoEl || !btnsEl) return;
+
+        if (totalItems === 0) {
+          infoEl.textContent = 'Showing 0 of 0';
+          btnsEl.innerHTML = '';
+          return;
+        }
+
+        const effectiveSize = pageSize === 'ALL' ? totalItems : Number(pageSize);
+        const totalPages = Math.max(1, Math.ceil(totalItems / effectiveSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const startIdx = (currentPage - 1) * effectiveSize;
+        const endIdx = Math.min(startIdx + effectiveSize, totalItems);
+        infoEl.textContent = `Showing ${startIdx + 1}–${endIdx} of ${totalItems} (Page ${currentPage} of ${totalPages})`;
+
+        if (totalPages <= 1) {
+          btnsEl.innerHTML = '';
+          return;
+        }
+
+        const mkBtn = (label, page, disabled, active) => `
+          <button type="button" data-page="${page}" ${disabled ? 'disabled' : ''}
+            class="px-2.5 py-1 rounded-md border text-xs font-medium transition ${
+              active
+                ? 'bg-blue-600 text-white border-blue-600'
+                : disabled
+                  ? 'bg-slate-100 text-slate-300 border-slate-200 cursor-default'
+                  : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100 cursor-pointer'
+            }">${label}</button>
+        `;
+
+        let html = '';
+        html += mkBtn('«', 1, currentPage === 1, false);
+        html += mkBtn('‹', currentPage - 1, currentPage === 1, false);
+
+        const maxButtons = 5;
+        let pStart = Math.max(1, currentPage - 2);
+        let pEnd = Math.min(totalPages, pStart + maxButtons - 1);
+        if (pEnd - pStart < maxButtons - 1) {
+          pStart = Math.max(1, pEnd - maxButtons + 1);
+        }
+
+        for (let p = pStart; p <= pEnd; p++) {
+          html += mkBtn(String(p), p, false, p === currentPage);
+        }
+
+        html += mkBtn('›', currentPage + 1, currentPage === totalPages, false);
+        html += mkBtn('»', totalPages, currentPage === totalPages, false);
+        btnsEl.innerHTML = html;
+      }
+
+      function renderTable() {
+        const allItems = state.items;
+        renderKPIs(allItems);
+        populateFilterOptions(allItems);
+        updateFiltersBadge();
+
+        const filtered = getFilteredItems();
+        document.getElementById('tableCountBadge').textContent = filtered.length;
+
+        const tbody = document.getElementById('itemsTableBody');
+        const empty = document.getElementById('tableEmptyState');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          empty.classList.remove('hidden');
+          renderPagination(0);
+          refreshIcons();
+          return;
+        }
+        empty.classList.add('hidden');
+
+        const effectiveSize = pageSize === 'ALL' ? filtered.length : Number(pageSize);
+        const totalPages = Math.max(1, Math.ceil(filtered.length / effectiveSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+        const startIdx = (currentPage - 1) * effectiveSize;
+        const pageItems = filtered.slice(startIdx, startIdx + effectiveSize);
+
+        renderPagination(filtered.length);
+
+        const activeUser = getActiveUser();
+
+        tbody.innerHTML = pageItems.map(item => {
+          const isCompleted = item.status === 'Completed';
+          const hasAssignee = Boolean(item.assigneeName);
+          const barColor = isCompleted
+            ? '#16a34a'
+            : (hasAssignee ? getCollabColor(item.assigneeId, item.assigneeName) : '#e2e8f0');
+          const rowBgStyle = isCompleted
+            ? ''
+            : (hasAssignee ? `background-color: ${hexToRgba(barColor, 0.14)};` : '');
+          const rowExtraClass = isCompleted ? 'cq-row-completed' : '';
+          const statusCls = getStatusBadgeClass(item.status);
+          const isMine = item.status === 'In progress' && (item.assigneeId === activeUser.id || item.assigneeName === activeUser.name);
+
+          let quickBtn = '';
+          if (item.status === 'Pending') {
+            quickBtn = `<button type="button" data-action="assume" data-id="${escapeHtml(item.id)}"
+              class="px-2.5 py-1 rounded-md bg-blue-600 hover:bg-blue-700 text-white font-semibold transition cursor-pointer">Claim</button>`;
+          } else if (item.status === 'In progress' && isMine) {
+            quickBtn = `<button type="button" data-action="finish" data-id="${escapeHtml(item.id)}"
+              class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition cursor-pointer">Finish</button>`;
+          } else if (item.status === 'In progress') {
+            quickBtn = `<button type="button" data-action="assume" data-id="${escapeHtml(item.id)}" title="In progress with ${escapeHtml(item.assigneeName)}"
+              class="px-2.5 py-1 rounded-md bg-amber-100 hover:bg-amber-200 text-amber-800 font-medium transition cursor-pointer">In use</button>`;
+          }
+
+          return `
+            <tr data-row-id="${escapeHtml(item.id)}" style="${rowBgStyle}" class="${rowExtraClass} hover:opacity-95 transition cursor-pointer group">
+              <td class="p-0 w-1.5" style="background-color: ${escapeHtml(barColor)}"></td>
+              <td class="py-2.5 px-2.5 whitespace-nowrap">
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold ${statusCls}">
+                  ${escapeHtml(item.status)}
+                </span>
+              </td>
+              <td class="py-2.5 px-2.5 whitespace-nowrap">
+                <div class="cq-invoice-highlight tabular-nums">Invoice ${escapeHtml(item.invoiceNumber)}</div>
+                <div class="text-[11px] text-slate-600 tabular-nums">${formatDateDisplay(item.invoiceDate)}</div>
+              </td>
+              <td class="py-2.5 px-2.5 whitespace-nowrap">
+                <div class="font-medium text-slate-900 tabular-nums">Ord: ${escapeHtml(item.orderNumber)} <span class="text-slate-400">|</span> Item: ${escapeHtml(item.orderItem)}</div>
+                <div class="text-[11px] text-slate-600 tabular-nums">PO: ${escapeHtml(item.purchaseOrder)}</div>
+              </td>
+              <td class="py-2.5 px-2.5 max-w-[180px]">
+                <div class="font-semibold text-slate-900 tabular-nums">${escapeHtml(item.itemCode)}</div>
+                <div class="text-[11px] text-slate-700 truncate" title="${escapeHtml(item.description)}">${escapeHtml(item.description)}</div>
+              </td>
+              <td class="py-2.5 px-2 whitespace-nowrap text-slate-800 font-medium hidden xl:table-cell">${escapeHtml(item.alloy || '—')}</td>
+              <td class="py-2.5 px-2 whitespace-nowrap text-right font-semibold text-slate-900 tabular-nums">${escapeHtml(item.invoicedQty)}</td>
+              <td class="py-2.5 px-2.5 max-w-[140px] truncate text-slate-800" title="${escapeHtml(item.client)}">${escapeHtml(item.client)}</td>
+              <td class="py-2.5 px-2.5 whitespace-nowrap">
+                ${item.assigneeName ? `
+                  <div class="flex items-center gap-1.5 font-semibold text-slate-900">
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${escapeHtml(barColor)}"></span>
+                    ${escapeHtml(item.assigneeName)}
+                  </div>
+                  <div class="text-[11px] text-slate-600 tabular-nums">
+                    ${item.sentDate ? `Sent: ${formatDateDisplay(item.sentDate)}` : (item.startDate ? `Start: ${formatDateDisplay(item.startDate)}` : '')}
+                  </div>
+                ` : `<span class="text-slate-400">Unassigned</span>`}
+              </td>
+              <td class="py-2.5 px-2.5 max-w-[120px]">
+                ${item.qcNotes ? `<span class="inline-block px-2 py-0.5 rounded bg-white/80 text-slate-800 font-medium text-[11px] truncate max-w-full border border-black/10" title="${escapeHtml(item.qcNotes)}">${escapeHtml(item.qcNotes)}</span>` : '<span class="text-slate-400">—</span>'}
+              </td>
+              <td class="py-2.5 pl-2 pr-3 whitespace-nowrap text-right space-x-1" data-no-row-click="true">
+                ${quickBtn}
+                <button type="button" data-action="details" data-id="${escapeHtml(item.id)}"
+                  class="px-2 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-medium transition cursor-pointer">
+                  Open
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        refreshIcons();
+      }
+
+      function assumeItem(itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        const user = getActiveUser();
+
+        if (item.status === 'In progress' && item.assigneeId && item.assigneeId !== user.id) {
+          openActionModal({
+            title: 'Item already in progress',
+            desc: `Part ${item.itemCode} (Invoice ${item.invoiceNumber}, Item ${item.orderItem}) is already being certified by ${item.assigneeName}.`,
+            confirmText: 'Got it',
+            hideCancel: true,
+            onConfirm: () => {}
+          });
+          return;
+        }
+
+        if (item.status !== 'Pending' && !(item.status === 'In progress' && item.assigneeId === user.id)) {
+          showToast('Return the item to Pending before claiming it again.', 'warning');
+          return;
+        }
+
+        item.status = 'In progress';
+        item.assigneeId = user.id;
+        item.assigneeName = user.name;
+        item.startDate = item.startDate || todayIso();
+        item.history.unshift({
+          date: nowFormatted(),
+          action: 'Certification started',
+          user: user.name,
+          detail: `Claimed by ${user.name}`
+        });
+
+        saveItemToServer(item);
+        renderTable();
+        if (currentModalItemId === itemId) openItemModal(itemId);
+        showToast(`Certification of invoice ${item.invoiceNumber} (Item ${item.orderItem}) claimed by ${user.name}.`, 'success');
+      }
+
+      function finishItem(itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        const user = getActiveUser();
+
+        item.status = 'Completed';
+        item.ready = 'OK';
+        item.assigneeId = item.assigneeId || user.id;
+        item.assigneeName = item.assigneeName || user.name;
+        item.startDate = item.startDate || todayIso();
+        item.sentDate = todayIso();
+        item.history.unshift({
+          date: nowFormatted(),
+          action: 'Certificate sent',
+          user: user.name,
+          detail: `Completed and sent on ${formatDateDisplay(item.sentDate)}`
+        });
+
+        saveItemToServer(item);
+        renderTable();
+        if (currentModalItemId === itemId) openItemModal(itemId);
+        showToast(`Certificate for invoice ${item.invoiceNumber} completed and sent!`, 'success');
+      }
+
+      function returnToPending(itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        const user = getActiveUser();
+
+        openActionModal({
+          title: 'Return to Pending',
+          desc: `Return invoice ${item.invoiceNumber} (Item ${item.orderItem}) to Pending?`,
+          requireInput: true,
+          inputLabel: 'Reason (optional)',
+          confirmText: 'Return to Pending',
+          onConfirm: (reason) => {
+            item.status = 'Pending';
+            item.assigneeId = '';
+            item.assigneeName = '';
+            item.sentDate = '';
+            item.ready = '';
+            item.history.unshift({
+              date: nowFormatted(),
+              action: 'Returned to Pending',
+              user: user.name,
+              detail: reason || 'Record returned to the queue'
+            });
+            saveItemToServer(item);
+            renderTable();
+            if (currentModalItemId === itemId) openItemModal(itemId);
+            showToast('Item returned to Pending.', 'info');
+          }
+        });
+      }
+
+      function resetItemColorAndStatus(itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        const user = getActiveUser();
+        item.status = 'Pending';
+        item.assigneeId = '';
+        item.assigneeName = '';
+        item.startDate = '';
+        item.sentDate = '';
+        item.ready = '';
+        item.noCertReason = '';
+        item.history.unshift({
+          date: nowFormatted(),
+          action: 'Color and status cleared',
+          user: user.name,
+          detail: 'Invoice returned to Pending with no assignee'
+        });
+        saveItemToServer(item);
+        renderTable();
+        if (currentModalItemId === itemId) openItemModal(itemId);
+        showToast('Color and status removed. Invoice returned to Pending.', 'info');
+      }
+
+      function markStatusWithReason(itemId, newStatus, actionLabel) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        const user = getActiveUser();
+
+        openActionModal({
+          title: actionLabel,
+          desc: `Provide a justification for marking invoice ${item.invoiceNumber} (Item ${item.orderItem}) as "${newStatus}".`,
+          requireInput: true,
+          inputRequired: true,
+          inputLabel: 'Justification required *',
+          confirmText: 'Confirm',
+          onConfirm: (reason) => {
+            item.status = newStatus;
+            item.noCertReason = reason;
+            item.assigneeId = item.assigneeId || user.id;
+            item.assigneeName = item.assigneeName || user.name;
+            item.history.unshift({
+              date: nowFormatted(),
+              action: actionLabel,
+              user: user.name,
+              detail: reason
+            });
+            saveItemToServer(item);
+            renderTable();
+            if (currentModalItemId === itemId) openItemModal(itemId);
+            showToast(`Status changed to ${newStatus}.`, 'info');
+          }
+        });
+      }
+
+      function buildStandardCopyText(item) {
+        const orderNumber = (item.orderNumber || '').trim();
+        const purchaseOrder = (item.purchaseOrder || '').trim();
+        const invoice = (item.invoiceNumber || '').trim();
+        const client = (item.client || '').trim();
+        const isSpecialClient = client.toUpperCase().includes('EXAMPLE');
+        const specialCode = isSpecialClient ? (document.getElementById('copySpecialCode').value.trim() || item.specialCode || '') : '';
+        const desc = (item.description || '').trim();
+        const itemCode = (item.itemCode || '').trim();
+        const refVal = document.getElementById('copyRefOverride').value.trim();
+        const alloy = (item.alloy || '').trim();
+        const assignee = (item.assigneeName || getActiveUser().name || '').trim().toUpperCase();
+
+        const line1 = `${orderNumber} - ${purchaseOrder}`;
+        const line2 = `Invoice ${invoice}${specialCode ? ' ' + specialCode : ''} ${desc}`;
+        const line3 = `Invoice_${invoice} - Item ${itemCode}${refVal ? ' (' + refVal + ')' : ''} (${client})`;
+        const line4 = `${alloy}`;
+        const line5 = `-${assignee}`;
+
+        return [line1, line2, line3, line4, line5].join('\n\n');
+      }
+
+      function updateStandardCopyPreview() {
+        if (!currentModalItemId) return;
+        const item = state.items.find(i => i.id === currentModalItemId);
+        if (!item) return;
+        document.getElementById('copyStandardPreview').textContent = buildStandardCopyText(item);
+      }
+
+      function copyToClipboard(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast('Summary copied to the clipboard!', 'success');
+          }).catch(() => {
+            fallbackCopyText(text);
+          });
+        } else {
+          fallbackCopyText(text);
+        }
+      }
+
+      function fallbackCopyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Summary copied to the clipboard!', 'success');
+        } catch (err) {
+          showToast('Could not copy automatically. Select the text and copy it manually.', 'warning');
+        }
+        ta.remove();
+      }
+
+      function switchModalTab(tab) {
+        const isDetails = tab === 'details';
+        document.getElementById('modalPanelDetails').classList.toggle('hidden', !isDetails);
+        document.getElementById('modalPanelCopy').classList.toggle('hidden', isDetails);
+        document.getElementById('modalTabDetails').className = `px-3 py-2 text-xs font-semibold transition cursor-pointer ${isDetails ? 'cq-modal-tab-active' : 'cq-modal-tab-inactive'}`;
+        document.getElementById('modalTabCopy').className = `px-3 py-2 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer ${!isDetails ? 'cq-modal-tab-active' : 'cq-modal-tab-inactive'}`;
+        if (!isDetails) updateStandardCopyPreview();
+      }
+
+      function openItemModal(itemId) {
+        const item = state.items.find(i => i.id === itemId);
+        if (!item) return;
+        currentModalItemId = itemId;
+
+        const user = getActiveUser();
+        const barColor = item.assigneeName ? getCollabColor(item.assigneeId, item.assigneeName) : '#cbd5e1';
+
+        const isModalCompleted = item.status === 'Completed';
+        document.getElementById('itemModalCard').classList.toggle('cq-modal-completed', isModalCompleted);
+        document.getElementById('modalColorBar').style.backgroundColor = isModalCompleted ? '#16a34a' : barColor;
+        document.getElementById('modalTitle').textContent = `Invoice ${item.invoiceNumber} — ${item.itemCode}`;
+        document.getElementById('modalSubtitle').textContent = `${item.description} | Client: ${item.client}`;
+
+        const badge = document.getElementById('modalStatusBadge');
+        badge.className = `px-2.5 py-0.5 rounded-full text-xs font-semibold ${getStatusBadgeClass(item.status)}`;
+        badge.textContent = item.status;
+
+        const concAlert = document.getElementById('modalConcurrencyAlert');
+        if (item.status === 'In progress' && item.assigneeId && item.assigneeId !== user.id) {
+          concAlert.classList.remove('hidden');
+          document.getElementById('modalConcurrencyTitle').textContent = `Being certified by ${item.assigneeName} since ${formatDateDisplay(item.startDate)}`;
+        } else {
+          concAlert.classList.add('hidden');
+        }
+
+        const actionsEl = document.getElementById('modalWorkflowActions');
+        const btns = [];
+        if (item.status === 'Pending') {
+          btns.push(`<button type="button" id="mBtnAssume" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer">Claim Certification (${escapeHtml(user.name)})</button>`);
+        }
+        if (item.status === 'In progress') {
+          btns.push(`<button type="button" id="mBtnFinish" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold cursor-pointer">Finish and Send Certificate</button>`);
+        }
+        if (item.status !== 'Pending' || item.assigneeName) {
+          btns.push(`<button type="button" id="mBtnResetClear" class="px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold cursor-pointer">Remove Color and Status (Clear)</button>`);
+        }
+        if (item.status !== 'Pending') {
+          btns.push(`<button type="button" id="mBtnReturn" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium cursor-pointer">Return to Pending</button>`);
+        }
+        if (item.status !== 'Certificate not required') {
+          btns.push(`<button type="button" id="mBtnNoCert" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-medium cursor-pointer">Certificate not required</button>`);
+        }
+        if (item.status !== 'Canceled') {
+          btns.push(`<button type="button" id="mBtnCancel" class="px-3 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium cursor-pointer">Cancel Record</button>`);
+        }
+        actionsEl.innerHTML = btns.join('');
+
+        document.getElementById('mBtnAssume')?.addEventListener('click', () => assumeItem(item.id));
+        document.getElementById('mBtnFinish')?.addEventListener('click', () => finishItem(item.id));
+        document.getElementById('mBtnResetClear')?.addEventListener('click', () => resetItemColorAndStatus(item.id));
+        document.getElementById('mBtnReturn')?.addEventListener('click', () => returnToPending(item.id));
+        document.getElementById('mBtnNoCert')?.addEventListener('click', () => markStatusWithReason(item.id, 'Certificate not required', 'Mark as Certificate not required'));
+        document.getElementById('mBtnCancel')?.addEventListener('click', () => markStatusWithReason(item.id, 'Canceled', 'Cancel Record'));
+
+        document.getElementById('detInvoiceNumber').textContent = item.invoiceNumber || '—';
+        document.getElementById('detInvoiceDate').textContent = formatDateDisplay(item.invoiceDate);
+        document.getElementById('detOrderNumber').textContent = item.orderNumber || '—';
+        document.getElementById('detOrderItem').textContent = item.orderItem || '—';
+        document.getElementById('detPurchaseOrder').textContent = item.purchaseOrder || '—';
+        document.getElementById('detItemCode').textContent = item.itemCode || '—';
+        document.getElementById('detDescription').textContent = item.description || '—';
+        document.getElementById('detAlloy').textContent = item.alloy || '—';
+        document.getElementById('detReference').textContent = item.reference || '—';
+        document.getElementById('detOrderedQty').textContent = item.orderedQty ?? '—';
+        document.getElementById('detInvoicedQty').textContent = item.invoicedQty ?? '—';
+        document.getElementById('detClient').textContent = item.client || '—';
+        document.getElementById('detOrderNotes').textContent = item.orderNotes || 'No notes';
+
+        const assigneeSelect = document.getElementById('editAssignee');
+        assigneeSelect.innerHTML = `<option value="">Unassigned</option>` +
+          state.collaborators.map(c => `<option value="${escapeHtml(c.id)}" ${c.id === item.assigneeId || c.name === item.assigneeName ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
+        document.getElementById('editReady').value = item.ready || '';
+        document.getElementById('editStartDate').value = item.startDate || '';
+        document.getElementById('editSentDate').value = item.sentDate || '';
+        document.getElementById('editQcNotes').value = item.qcNotes || '';
+        document.getElementById('editReason').value = item.noCertReason || '';
+
+        const isSpecialClient = (item.client || '').toUpperCase().includes('EXAMPLE');
+        document.getElementById('copySpecialCodeWrap').classList.toggle('hidden', !isSpecialClient);
+        document.getElementById('copySpecialCode').value = item.specialCode || '';
+        document.getElementById('copyRefOverride').value = item.reference || '';
+
+        document.getElementById('modalHistoryBody').innerHTML = (item.history || []).map(h => `
+          <tr>
+            <td class="py-2 px-3 whitespace-nowrap text-slate-500 tabular-nums">${escapeHtml(h.date)}</td>
+            <td class="py-2 px-3 font-semibold text-slate-800">${escapeHtml(h.action)}</td>
+            <td class="py-2 px-3 text-slate-700">${escapeHtml(h.user)}</td>
+            <td class="py-2 px-3 text-slate-600">${escapeHtml(h.detail)}</td>
+          </tr>
+        `).join('');
+
+        switchModalTab('details');
+        document.getElementById('itemModalBackdrop').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        refreshIcons();
+      }
+
+      function closeItemModal() {
+        document.getElementById('itemModalBackdrop').classList.add('hidden');
+        document.body.style.overflow = '';
+        currentModalItemId = null;
+      }
+
+      function openActionModal({ title, desc, requireInput = false, inputRequired = false, inputLabel = 'Justification', confirmText = 'Confirm', hideCancel = false, onConfirm }) {
+        document.getElementById('actionModalTitle').textContent = title;
+        document.getElementById('actionModalDesc').textContent = desc;
+        const inputWrap = document.getElementById('actionModalInputWrap');
+        const inputEl = document.getElementById('actionModalInput');
+        document.getElementById('actionModalInputLabel').textContent = inputLabel;
+        inputEl.value = '';
+        inputWrap.classList.toggle('hidden', !requireInput);
+
+        const cancelBtn = document.getElementById('btnActionModalCancel');
+        cancelBtn.classList.toggle('hidden', hideCancel);
+        document.getElementById('btnActionModalConfirm').textContent = confirmText;
+
+        pendingActionCallback = () => {
+          const val = inputEl.value.trim();
+          if (requireInput && inputRequired && !val) {
+            showToast('Please provide the justification.', 'warning');
+            inputEl.focus();
+            return false;
+          }
+          onConfirm(val);
+          return true;
+        };
+
+        document.getElementById('actionModalBackdrop').classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function normalizeHeader(h) {
+        return String(h || '')
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .toUpperCase().replace(/[^A-Z0-9]/g, '');
+      }
+
+      function mapRowToItem(rawObj) {
+        // Accepts English headers as well as the original Portuguese ERP export headers.
+        const ALIASES = {
+          invoiceNumber: ['INVOICENO', 'INVOICENUMBER', 'INVOICE', 'NUMNF', 'NF', 'NOTAFISCAL'],
+          invoiceDate: ['INVOICEDATE', 'ISSUEDATE', 'DTEMISNF', 'DATAEMISSAO', 'EMISSAO'],
+          orderNumber: ['ORDER', 'ORDERNUMBER', 'SALESORDER', 'PEDIDO'],
+          purchaseOrder: ['PURCHASEORDER', 'PO', 'ORDEMCPR', 'ORDEMDECOMPRA', 'OC'],
+          orderItem: ['ORDERITEM', 'ORDERLINE', 'NITEMPED', 'ITEMPEDIDO', 'ITEM'],
+          itemCode: ['ITEMCODE', 'PARTCODE', 'CODE', 'CDITEM', 'CODIGO', 'CODIGODAPECA'],
+          description: ['DESCRIPTION', 'DESCRICAO'],
+          alloy: ['ALLOY', 'LIGA'],
+          orderedQty: ['ORDEREDQTY', 'ORDEREDQUANTITY', 'QTDEPDV', 'QUANTIDADEPEDIDA'],
+          invoicedQty: ['INVOICEDQTY', 'INVOICEDQUANTITY', 'QTY', 'QUANTITY', 'QTDENF', 'QUANTIDADEFATURADA', 'QTDE'],
+          reference: ['REFERENCE', 'REFERENCIA'],
+          client: ['CLIENT', 'CUSTOMER', 'CLIENTE'],
+          orderNotes: ['ORDERNOTES', 'NOTES', 'OBSDOPEDIDO', 'OBS'],
+          specialCode: ['SPECIALCODE', 'CLIENTCODE', 'CUSTOMERCODE', 'CODCLIENTE', 'CODESPECIAL']
+        };
+        const NUMERIC_FIELDS = ['orderedQty', 'invoicedQty'];
+        const mapped = {};
+        for (const [k, v] of Object.entries(rawObj)) {
+          const nk = normalizeHeader(k);
+          const val = String(v ?? '').trim();
+          const field = Object.keys(ALIASES).find(f => ALIASES[f].includes(nk));
+          if (!field) continue;
+          if (field === 'invoiceDate') mapped[field] = parseFlexibleDate(val);
+          else if (NUMERIC_FIELDS.includes(field)) mapped[field] = Number(val.replace(',', '.')) || 0;
+          else mapped[field] = val;
+        }
+        return mapped;
+      }
+
+      function parseFlexibleDate(val) {
+        if (!val) return todayIso();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(val)) return val;
+        const br = val.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        if (br) return `${br[3]}-${br[2]}-${br[1]}`;
+        return val;
+      }
+
+      function parseDelimitedText(text) {
+        const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        if (lines.length < 2) return [];
+        const first = lines[0];
+        const sep = first.includes(';') ? ';' : (first.includes('\t') ? '\t' : ',');
+        const headers = first.split(sep).map(h => h.replace(/^"|"$/g, '').trim());
+        const rows = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(sep).map(c => c.replace(/^"|"$/g, '').trim());
+          const obj = {};
+          headers.forEach((h, idx) => { obj[h] = cols[idx] ?? ''; });
+          const item = mapRowToItem(obj);
+          if (item.invoiceNumber && item.itemCode) rows.push(item);
+        }
+        return rows;
+      }
+
+      function parseHtmlTable(htmlText) {
+        const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+        const trs = Array.from(doc.querySelectorAll('table tr'));
+        if (trs.length < 2) return [];
+        const headers = Array.from(trs[0].querySelectorAll('th,td')).map(el => el.textContent.trim());
+        const rows = [];
+        for (let i = 1; i < trs.length; i++) {
+          const cells = Array.from(trs[i].querySelectorAll('td,th')).map(el => el.textContent.trim());
+          const obj = {};
+          headers.forEach((h, idx) => { obj[h] = cells[idx] ?? ''; });
+          const item = mapRowToItem(obj);
+          if (item.invoiceNumber && item.itemCode) rows.push(item);
+        }
+        return rows;
+      }
+
+      function parseXmlRecords(xmlText) {
+        const doc = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const candidates = Array.from(doc.querySelectorAll('item, record, invoice, row, registro, nota, det'));
+        const rows = [];
+        candidates.forEach(node => {
+          if (node.children.length > 0) {
+            const obj = {};
+            Array.from(node.children).forEach(ch => { obj[ch.tagName] = ch.textContent.trim(); });
+            const item = mapRowToItem(obj);
+            if (item.invoiceNumber && item.itemCode) rows.push(item);
+          }
+        });
+        return rows;
+      }
+
+      function renderSideBySideCards(dups) {
+        return dups.map(d => {
+          const orig = d.original || {};
+          const imp = d.row || {};
+          const qtyDiff = Number(orig.invoicedQty) !== Number(imp.invoicedQty);
+          const descDiff = String(orig.description || '').toUpperCase() !== String(imp.description || '').toUpperCase();
+          return `
+            <div class="rounded-xl border border-rose-200 bg-white p-2.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-slate-900 tabular-nums">Invoice ${escapeHtml(imp.invoiceNumber)} — Ord ${escapeHtml(imp.orderNumber)} | Item ${escapeHtml(imp.orderItem)} | Code ${escapeHtml(imp.itemCode)}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${d.classification === 'Possible duplicate' ? 'bg-amber-100 text-amber-800' : (d.classification === 'Discrepancy' ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-700')}">${escapeHtml(d.classification)}</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
+                <div class="p-2 rounded-lg bg-slate-50 border border-slate-200 space-y-0.5">
+                  <div class="font-bold text-slate-500 uppercase">Original (System / 1st Row)</div>
+                  <div><strong>Date:</strong> ${formatDateDisplay(orig.invoiceDate)} | <strong>Qty:</strong> ${escapeHtml(orig.invoicedQty ?? '—')}</div>
+                  <div class="truncate" title="${escapeHtml(orig.description)}"><strong>Part:</strong> ${escapeHtml(orig.description || '—')}</div>
+                  <div class="truncate"><strong>Client:</strong> ${escapeHtml(orig.client || '—')}</div>
+                  ${orig.status ? `<div><strong>Status:</strong> ${escapeHtml(orig.status)} ${orig.assigneeName ? '(' + escapeHtml(orig.assigneeName) + ')' : ''}</div>` : ''}
+                </div>
+                <div class="p-2 rounded-lg bg-rose-50/60 border border-rose-200 space-y-0.5">
+                  <div class="font-bold text-rose-700 uppercase">New / Suspected Duplicate</div>
+                  <div><strong>Date:</strong> ${formatDateDisplay(imp.invoiceDate)} | <strong class="${qtyDiff ? 'text-rose-700' : ''}">Qty: ${escapeHtml(imp.invoicedQty ?? '—')}</strong></div>
+                  <div class="truncate ${descDiff ? 'text-rose-700 font-semibold' : ''}" title="${escapeHtml(imp.description)}"><strong>Part:</strong> ${escapeHtml(imp.description || '—')}</div>
+                  <div class="truncate"><strong>Client:</strong> ${escapeHtml(imp.client || '—')}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function openDuplicateSpamModal(analyzed) {
+        const dups = analyzed.filter(a => a.classification === 'Possible duplicate' || a.classification === 'Existing' || a.classification === 'Discrepancy');
+        if (!dups.length) return;
+
+        const hasStrictDup = analyzed.some(a => a.classification === 'Possible duplicate');
+        document.getElementById('duplicateSpamTitle').textContent = hasStrictDup
+          ? 'Duplicate Invoice Detected!'
+          : 'Existing / Discrepant Invoices Detected!';
+        document.getElementById('duplicateSpamDesc').textContent =
+          `Side-by-side comparison of the ${dups.length} record(s) found:`;
+
+        document.getElementById('duplicateSpamList').innerHTML = renderSideBySideCards(dups);
+        document.getElementById('chkSpamIncludeDups').checked = document.getElementById('chkIncludeDuplicates').checked;
+        document.getElementById('duplicateSpamBackdrop').classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function analyzeImportRows(parsedRows, fileName) {
+        if (!parsedRows.length) {
+          showToast('No valid records found. Check the INVOICE NO. and ITEM CODE columns.', 'error');
+          return;
+        }
+
+        const existingMap = new Map();
+        state.items.forEach(it => existingMap.set(getCompositeKey(it), it));
+
+        const seenInFileMap = new Map();
+        const analyzed = parsedRows.map(row => {
+          const key = getCompositeKey(row);
+          let classification = 'New';
+          let original = null;
+          if (seenInFileMap.has(key)) {
+            classification = 'Possible duplicate';
+            original = seenInFileMap.get(key);
+          } else {
+            seenInFileMap.set(key, row);
+            const existing = existingMap.get(key);
+            if (existing) {
+              original = existing;
+              const diverges = Number(existing.invoicedQty) !== Number(row.invoicedQty) ||
+                String(existing.description || '').toUpperCase() !== String(row.description || '').toUpperCase();
+              classification = diverges ? 'Discrepancy' : 'Existing';
+            }
+          }
+          return { row, classification, original };
+        });
+
+        const newNotes = new Set(analyzed.filter(a => a.classification === 'New').map(a => a.row.invoiceNumber)).size;
+        const newItems = analyzed.filter(a => a.classification === 'New').length;
+        const existingCount = analyzed.filter(a => a.classification === 'Existing').length;
+        const dupCount = analyzed.filter(a => a.classification === 'Possible duplicate').length;
+        const divCount = analyzed.filter(a => a.classification === 'Discrepancy').length;
+
+        pendingImportAnalysis = {
+          fileName,
+          analyzed,
+          summary: { newNotes, newItems, existingCount, dupCount, divCount }
+        };
+
+        renderImportPreview();
+        openDuplicateSpamModal(analyzed);
+      }
+
+      function renderImportPreviewTable() {
+        if (!pendingImportAnalysis) return;
+        const onlyDups = document.getElementById('chkOnlyDuplicatesPreview')?.checked;
+        const rowsToShow = onlyDups
+          ? pendingImportAnalysis.analyzed.filter(a => a.classification !== 'New')
+          : pendingImportAnalysis.analyzed;
+
+        const badgeCls = {
+          'New': 'bg-emerald-100 text-emerald-800',
+          'Existing': 'bg-slate-100 text-slate-700',
+          'Possible duplicate': 'bg-amber-100 text-amber-800',
+          'Discrepancy': 'bg-rose-100 text-rose-800'
+        };
+
+        document.getElementById('importPreviewBody').innerHTML = rowsToShow.map(({ row, classification }) => `
+          <tr>
+            <td class="py-2 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${badgeCls[classification]}">${classification}</span>
+            </td>
+            <td class="py-2 px-3 font-semibold tabular-nums">${escapeHtml(row.invoiceNumber)}</td>
+            <td class="py-2 px-3 tabular-nums">${escapeHtml(row.orderNumber)}</td>
+            <td class="py-2 px-3 tabular-nums">${escapeHtml(row.purchaseOrder)}</td>
+            <td class="py-2 px-3 tabular-nums">${escapeHtml(row.orderItem)}</td>
+            <td class="py-2 px-3 tabular-nums font-medium">${escapeHtml(row.itemCode)}</td>
+            <td class="py-2 px-3 max-w-[220px] truncate">${escapeHtml(row.description)}</td>
+            <td class="py-2 px-3 text-right tabular-nums">${escapeHtml(row.invoicedQty)}</td>
+            <td class="py-2 px-3 max-w-[180px] truncate">${escapeHtml(row.client)}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderImportPreview() {
+        if (!pendingImportAnalysis) return;
+        const { fileName, analyzed, summary } = pendingImportAnalysis;
+        document.getElementById('importPreviewSection').classList.remove('hidden');
+        document.getElementById('importFileNameLabel').textContent = `File: ${fileName} (${analyzed.length} rows)`;
+        document.getElementById('chkIncludeDuplicates').checked = false;
+        if (document.getElementById('chkOnlyDuplicatesPreview')) {
+          document.getElementById('chkOnlyDuplicatesPreview').checked = false;
+        }
+
+        const dupsList = analyzed.filter(a => a.classification === 'Possible duplicate' || a.classification === 'Existing' || a.classification === 'Discrepancy');
+        document.getElementById('importDuplicateAlert').classList.toggle('hidden', dupsList.length === 0);
+        document.getElementById('importDuplicatesSideBySide').innerHTML = renderSideBySideCards(dupsList);
+
+        const cards = [
+          { label: 'New invoices', val: summary.newNotes, cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+          { label: 'New items', val: summary.newItems, cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+          { label: 'Existing records', val: summary.existingCount, cls: 'bg-slate-50 text-slate-700 border-slate-200' },
+          { label: 'Possible duplicates', val: summary.dupCount, cls: 'bg-amber-50 text-amber-700 border-amber-200' },
+          { label: 'Discrepancies', val: summary.divCount, cls: 'bg-rose-50 text-rose-700 border-rose-200' }
+        ];
+        document.getElementById('importSummaryCards').innerHTML = cards.map(c => `
+          <div class="p-3 rounded-xl border ${c.cls}">
+            <div class="text-[11px] font-medium opacity-80">${c.label}</div>
+            <div class="text-xl font-bold tabular-nums mt-0.5">${c.val}</div>
+          </div>
+        `).join('');
+
+        renderImportPreviewTable();
+        refreshIcons();
+      }
+
+      function openTwoStepImportModal() {
+        if (!pendingImportAnalysis) return;
+        twoStepStage = 1;
+        renderTwoStepModal();
+        document.getElementById('twoStepImportBackdrop').classList.remove('hidden');
+        refreshIcons();
+      }
+
+      function renderTwoStepModal() {
+        const s = pendingImportAnalysis.summary;
+        const includeDups = document.getElementById('chkIncludeDuplicates').checked;
+        const totalToAdd = s.newItems + (includeDups ? s.dupCount : 0);
+
+        const badge = document.getElementById('twoStepBadge');
+        const title = document.getElementById('twoStepTitle');
+        const body = document.getElementById('twoStepBody');
+        const checkWrap = document.getElementById('twoStepCheckWrap');
+        const nextBtn = document.getElementById('btnTwoStepNext');
+
+        if (twoStepStage === 1) {
+          badge.textContent = 'Step 1 of 2';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 text-blue-700';
+          title.textContent = 'Import Review';
+          checkWrap.classList.add('hidden');
+          nextBtn.textContent = 'Proceed to Step 2';
+          nextBtn.className = 'px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm cursor-pointer';
+          body.innerHTML = `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div>File: <strong>${escapeHtml(pendingImportAnalysis.fileName)}</strong></div>
+              <div>New items to add: <strong class="text-emerald-700">${totalToAdd}</strong></div>
+              <div>Existing skipped: <strong>${s.existingCount}</strong></div>
+              <div>Duplicates: <strong class="text-amber-700">${s.dupCount}</strong> ${includeDups ? '(will be imported)' : '(ignored)'}</div>
+              <div>Discrepancies: <strong class="text-rose-700">${s.divCount}</strong></div>
+            </div>
+            <p class="text-slate-600">Review the numbers above before proceeding to final confirmation.</p>
+          `;
+        } else {
+          badge.textContent = 'Step 2 of 2';
+          badge.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700';
+          title.textContent = 'Final Confirmation';
+          document.getElementById('chkTwoStepFinal').checked = false;
+          checkWrap.classList.remove('hidden');
+          nextBtn.textContent = 'Confirm Final Import';
+          nextBtn.className = 'px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm cursor-pointer';
+          body.innerHTML = `
+            <p class="font-semibold text-slate-900">You are about to save ${totalToAdd} item(s) to the system.</p>
+            <p class="text-slate-600">Records that are already certified will be preserved.</p>
+          `;
+        }
+      }
+
+      async function confirmImport() {
+        if (!pendingImportAnalysis) return;
+        const includeDups = document.getElementById('chkIncludeDuplicates').checked;
+        const user = getActiveUser();
+        let added = 0;
+        const batchNewItems = [];
+        const extraYears = new Set();
+
+        pendingImportAnalysis.analyzed.forEach(({ row, classification }) => {
+          if (classification === 'New' || (classification === 'Possible duplicate' && includeDups)) {
+            const year = (row.invoiceDate || '').slice(0, 4) || '2027';
+            if (!state.years.includes(year)) state.years.push(year);
+            extraYears.add(year);
+
+            const newItem = {
+              id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+              year,
+              invoiceNumber: row.invoiceNumber,
+              invoiceDate: row.invoiceDate || todayIso(),
+              orderNumber: row.orderNumber || '',
+              purchaseOrder: row.purchaseOrder || '',
+              orderItem: row.orderItem || '1',
+              itemCode: row.itemCode,
+              description: row.description || 'No description',
+              alloy: row.alloy || '',
+              orderedQty: row.orderedQty || row.invoicedQty || 0,
+              invoicedQty: row.invoicedQty || 0,
+              reference: row.reference || '',
+              client: row.client || 'Not provided',
+              orderNotes: row.orderNotes || '',
+              specialCode: row.specialCode || '',
+              ready: '',
+              status: 'Pending',
+              assigneeId: '',
+              assigneeName: '',
+              startDate: '',
+              sentDate: '',
+              qcNotes: '',
+              noCertReason: '',
+              history: [
+                { date: nowFormatted(), action: 'Invoice imported', user: user.name, detail: `File: ${pendingImportAnalysis.fileName}` }
+              ]
+            };
+            state.items.unshift(newItem);
+            batchNewItems.push(newItem);
+            added++;
+          }
+        });
+
+        const s = pendingImportAnalysis.summary;
+        const importRecord = {
+          id: 'imp-' + Date.now(),
+          datetime: nowFormatted(),
+          isoTimestamp: new Date().toISOString(),
+          user: user.name,
+          fileName: pendingImportAnalysis.fileName,
+          notesCount: s.newNotes,
+          newItemsCount: added,
+          existingCount: s.existingCount,
+          duplicatesCount: s.dupCount,
+          divergencesCount: s.divCount
+        };
+        state.importHistory.unshift(importRecord);
+
+        await batchImportToServer(batchNewItems, importRecord, Array.from(extraYears));
+        pendingImportAnalysis = null;
+        document.getElementById('importPreviewSection').classList.add('hidden');
+        document.getElementById('importRawText').value = '';
+        renderHeader();
+        renderImportHistory();
+        switchTab('dashboard');
+        showToast(`${added} new item(s) imported successfully!`, 'success');
+      }
+
+      function renderProgressTab() {
+        const all = state.items;
+        const activeCertItems = all.filter(i => i.status !== 'Canceled' && i.status !== 'Certificate not required');
+        const sentCount = activeCertItems.filter(i => i.status === 'Completed').length;
+        const inProgCount = activeCertItems.filter(i => i.status === 'In progress').length;
+        const pendCount = activeCertItems.filter(i => i.status === 'Pending').length;
+        const exemptCount = all.filter(i => i.status === 'Certificate not required' || i.status === 'Canceled').length;
+        const pct = activeCertItems.length ? Math.round((sentCount / activeCertItems.length) * 100) : 0;
+
+        document.getElementById('progressOverallBadge').textContent = `${pct}% complete (${sentCount}/${activeCertItems.length})`;
+        document.getElementById('progressOverallBar').style.width = `${pct}%`;
+
+        document.getElementById('progressOverallStats').innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500">Require Cert.</div><div class="text-lg font-bold tabular-nums text-slate-900">${activeCertItems.length}</div></div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200"><div class="text-emerald-700">Sent</div><div class="text-lg font-bold tabular-nums text-emerald-700">${sentCount}</div></div>
+          <div class="p-3 rounded-xl bg-blue-50 border border-blue-200"><div class="text-blue-700">In Progress</div><div class="text-lg font-bold tabular-nums text-blue-700">${inProgCount}</div></div>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200"><div class="text-amber-700">Pending</div><div class="text-lg font-bold tabular-nums text-amber-700">${pendCount}</div></div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200"><div class="text-slate-500">Canceled / Not Required</div><div class="text-lg font-bold tabular-nums text-slate-700">${exemptCount}</div></div>
+        `;
+
+        document.getElementById('progressByCollabList').innerHTML = state.collaborators.map(c => {
+          const mine = all.filter(i => i.assigneeId === c.id || i.assigneeName === c.name);
+          const mSent = mine.filter(i => i.status === 'Completed').length;
+          const mProg = mine.filter(i => i.status === 'In progress').length;
+          const mTotal = mSent + mProg;
+          const mPct = mTotal ? Math.round((mSent / mTotal) * 100) : 0;
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 font-semibold text-slate-800">
+                  <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${escapeHtml(c.color)}"></span>
+                  ${escapeHtml(c.name)}
+                </div>
+                <span class="font-bold tabular-nums text-slate-700">${mSent}/${mTotal} (${mPct}%)</span>
+              </div>
+              <div class="cq-progress-track">
+                <div class="cq-progress-fill" style="width: ${mPct}%; background-color: ${escapeHtml(c.color)};"></div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] text-slate-500">
+                <span>Sent: ${mSent}</span>
+                <span>In progress: ${mProg}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const invoiceMap = new Map();
+        all.forEach(item => {
+          const key = item.invoiceNumber || 'No invoice';
+          if (!invoiceMap.has(key)) {
+            invoiceMap.set(key, {
+              invoiceNumber: key,
+              invoiceDate: item.invoiceDate || '',
+              client: item.client || '',
+              items: []
+            });
+          }
+          invoiceMap.get(key).items.push(item);
+        });
+
+        const invoiceFilter = document.getElementById('progressInvoiceFilter').value;
+        let invoiceList = Array.from(invoiceMap.values()).sort((a, b) => (b.invoiceDate || '').localeCompare(a.invoiceDate || ''));
+
+        invoiceList = invoiceList.filter(inv => {
+          const req = inv.items.filter(i => i.status !== 'Canceled' && i.status !== 'Certificate not required');
+          const done = req.filter(i => i.status === 'Completed').length;
+          const isComplete = req.length === 0 || done === req.length;
+          if (invoiceFilter === 'pending') return !isComplete;
+          if (invoiceFilter === 'done') return isComplete;
+          return true;
+        });
+
+        const invoiceListEl = document.getElementById('progressByInvoiceList');
+        if (!invoiceList.length) {
+          invoiceListEl.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">No invoices match this filter.</div>`;
+          return;
+        }
+
+        invoiceListEl.innerHTML = invoiceList.map(inv => {
+          const req = inv.items.filter(i => i.status !== 'Canceled' && i.status !== 'Certificate not required');
+          const done = req.filter(i => i.status === 'Completed').length;
+          const inProg = req.filter(i => i.status === 'In progress').length;
+          const pend = req.filter(i => i.status === 'Pending').length;
+          const invoicePct = req.length ? Math.round((done / req.length) * 100) : 100;
+
+          return `
+            <div data-progress-invoice="${escapeHtml(inv.invoiceNumber)}" class="p-3 rounded-xl border border-slate-200 hover:bg-slate-50 transition cursor-pointer space-y-2 text-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-bold text-slate-900 tabular-nums">Invoice ${escapeHtml(inv.invoiceNumber)}</span>
+                  <span class="text-[11px] text-slate-500 tabular-nums">${formatDateDisplay(inv.invoiceDate)}</span>
+                  <span class="text-slate-600 truncate max-w-[220px]">${escapeHtml(inv.client)}</span>
+                </div>
+                <span class="font-bold tabular-nums ${invoicePct === 100 ? 'text-emerald-700' : 'text-blue-700'}">${done}/${req.length} (${invoicePct}%)</span>
+              </div>
+              <div class="cq-progress-track">
+                <div class="cq-progress-fill ${invoicePct === 100 ? 'bg-emerald-500' : 'bg-blue-600'}" style="width: ${invoicePct}%;"></div>
+              </div>
+              <div class="flex items-center gap-3 text-[11px] text-slate-500">
+                <span>Sent: <strong class="text-emerald-700">${done}</strong></span>
+                <span>In progress: <strong class="text-blue-700">${inProg}</strong></span>
+                <span>Pending: <strong class="text-amber-700">${pend}</strong></span>
+                <span>Total invoice items: <strong>${inv.items.length}</strong></span>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderImportHistory() {
+        const tbody = document.getElementById('importHistoryBody');
+        if (!state.importHistory.length) {
+          tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400">No imports recorded.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = state.importHistory.map(h => `
+          <tr class="hover:bg-slate-50">
+            <td class="py-2.5 px-4 tabular-nums font-medium text-slate-800">${escapeHtml(h.datetime)}</td>
+            <td class="py-2.5 px-4 text-slate-700">${escapeHtml(h.user)}</td>
+            <td class="py-2.5 px-4 font-mono text-[11px] text-slate-600">${escapeHtml(h.fileName)}</td>
+            <td class="py-2.5 px-4 text-right tabular-nums">${h.notesCount}</td>
+            <td class="py-2.5 px-4 text-right tabular-nums font-semibold text-emerald-700">${h.newItemsCount}</td>
+            <td class="py-2.5 px-4 text-right tabular-nums text-slate-600">${h.existingCount}</td>
+            <td class="py-2.5 px-4 text-right tabular-nums text-amber-700">${h.duplicatesCount}</td>
+            <td class="py-2.5 px-4 text-right tabular-nums text-rose-700">${h.divergencesCount}</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderSettings() {
+        const dlEl = document.getElementById('cfgDeadlineTime'); if (dlEl) dlEl.value = state.deadlineTime || '10:00';
+        const canRemove = state.collaborators.length > 1;
+        const usedColors = new Map();
+        state.collaborators.forEach(col => usedColors.set(col.color.toLowerCase(), col.id));
+
+        document.getElementById('collaboratorsConfigList').innerHTML = state.collaborators.map((c, idx) => {
+          const swatchesHtml = SIMPLE_PALETTE.map(p => {
+            const ownerId = usedColors.get(p.hex.toLowerCase());
+            const isSelected = c.color.toLowerCase() === p.hex.toLowerCase();
+            const isTakenByOther = Boolean(ownerId && ownerId !== c.id);
+            const ownerName = isTakenByOther
+              ? (state.collaborators.find(x => x.id === ownerId)?.name || 'another user')
+              : '';
+            return `
+              <button type="button"
+                data-pick-collab="${escapeHtml(c.id)}"
+                data-pick-color="${escapeHtml(p.hex)}"
+                ${isTakenByOther ? 'disabled' : ''}
+                title="${isTakenByOther ? 'In use by ' + escapeHtml(ownerName) : escapeHtml(p.label)}"
+                style="background-color: ${escapeHtml(p.hex)};"
+                class="cq-swatch-btn ${isSelected ? 'is-selected' : ''} cursor-pointer">
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xs font-bold text-slate-400 w-6">#${idx + 1}</span>
+                <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${escapeHtml(c.color)}"></span>
+                <input type="text" data-collab-name="${escapeHtml(c.id)}" value="${escapeHtml(c.name)}"
+                  class="flex-1 px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-blue-500 font-medium" />
+                ${canRemove ? `
+                  <button type="button" data-remove-collab="${escapeHtml(c.id)}" title="Remove collaborator"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                  </button>
+                ` : ''}
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pl-8">
+                ${swatchesHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+        refreshIcons();
+      }
+
+      function addCollaborator() {
+        const used = new Set(state.collaborators.map(c => c.color.toLowerCase()));
+        const free = SIMPLE_PALETTE.find(p => !used.has(p.hex.toLowerCase()));
+        if (!free) {
+          showToast('All palette colors are already in use.', 'warning');
+          return;
+        }
+        const nextNum = state.collaborators.length + 1;
+        const newId = 'c' + Date.now();
+        state.collaborators.push({
+          id: newId,
+          name: `Collaborator ${nextNum}`,
+          color: free.hex
+        });
+        saveConfigToServer();
+        renderHeader();
+        renderSettings();
+        showToast('New collaborator added! Edit the name and click Save.', 'success');
+      }
+
+      function removeCollaborator(collabId) {
+        if (state.collaborators.length <= 1) {
+          showToast('At least 1 collaborator is required.', 'warning');
+          return;
+        }
+        state.collaborators = state.collaborators.filter(c => c.id !== collabId);
+        if (state.activeUserId === collabId) {
+          state.activeUserId = state.collaborators[0].id;
+        }
+        saveConfigToServer();
+        saveLocalPrefs();
+        renderHeader();
+        renderSettings();
+        renderTable();
+        showToast('Collaborator removed.', 'info');
+      }
+
+      function exportToCsv() {
+        const rows = getFilteredItems();
+        if (!rows.length) {
+          showToast('No visible records to export.', 'warning');
+          return;
+        }
+        const headers = ['QC STATUS', 'ASSIGNEE', 'START DATE', 'SENT DATE', 'READY', 'QC NOTES', 'REASON', 'ORDER', 'PURCHASE ORDER', 'ORDER ITEM', 'ITEM CODE', 'DESCRIPTION', 'ALLOY', 'ORDERED QTY', 'INVOICED QTY', 'ORDER NOTES', 'REFERENCE', 'CLIENT', 'INVOICE DATE', 'INVOICE NO.'];
+        const csvLines = [headers.join(';')];
+        rows.forEach(i => {
+          const vals = [
+            i.status, i.assigneeName, formatDateDisplay(i.startDate), formatDateDisplay(i.sentDate),
+            i.ready, i.qcNotes, i.noCertReason, i.orderNumber, i.purchaseOrder, i.orderItem,
+            i.itemCode, i.description, i.alloy, i.orderedQty, i.invoicedQty, i.orderNotes,
+            i.reference, i.client, formatDateDisplay(i.invoiceDate), i.invoiceNumber
+          ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`);
+          csvLines.push(vals.join(';'));
+        });
+        const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cq_manager_${todayIso()}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('CSV spreadsheet exported for Excel!', 'success');
+      }
+
+      function switchTab(tabName) {
+        if (currentTab === 'dashboard' && tabName !== 'dashboard') {
+          pageSize = 10;
+          currentPage = 1;
+          const psSel = document.getElementById('pageSizeSelect');
+          if (psSel) psSel.value = '10';
+        }
+        if (tabName === 'dashboard' && currentTab !== 'dashboard') {
+          pageSize = 10;
+          currentPage = 1;
+          const psSel = document.getElementById('pageSizeSelect');
+          if (psSel) psSel.value = '10';
+        }
+        currentTab = tabName;
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${tabName}`)?.classList.remove('hidden');
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.className = `tab-btn px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5 cursor-pointer ${
+            active ? 'border-blue-600 text-blue-600' : 'border-transparent text-slate-500 hover:text-slate-800'
+          }`;
+        });
+
+        if (tabName === 'dashboard') renderTable();
+        if (tabName === 'progress') renderProgressTab();
+        if (tabName === 'history') renderImportHistory();
+        if (tabName === 'settings') renderSettings();
+        refreshIcons();
+      }
+
+      // ==================== EVENT LISTENERS ====================
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.getElementById('btnQuickImport').addEventListener('click', () => switchTab('import'));
+      document.getElementById('btnBannerImport').addEventListener('click', () => switchTab('import'));
+      document.getElementById('btnDailyStatus').addEventListener('click', () => switchTab('history'));
+      document.getElementById('btnExportExcel').addEventListener('click', exportToCsv);
+
+      document.getElementById('yearSelector').addEventListener('change', (e) => {
+        state.activeYear = e.target.value;
+        saveState();
+        renderTable();
+      });
+
+
+
+      document.getElementById('btnToggleFilters').addEventListener('click', () => {
+        document.getElementById('filtersPanel').classList.toggle('hidden');
+      });
+
+      document.getElementById('btnSortOrder').addEventListener('click', () => {
+        sortOrderDesc = !sortOrderDesc;
+        document.getElementById('sortOrderLabel').textContent = sortOrderDesc
+          ? 'Billing: Newest first'
+          : 'Billing: Oldest first';
+        renderTable();
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('btnClearSearch');
+      searchInput.addEventListener('input', () => {
+        clearSearchBtn.classList.toggle('hidden', !searchInput.value);
+        currentPage = 1;
+        renderTable();
+      });
+      clearSearchBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderTable();
+      });
+
+      ['filterDay', 'filterMonth', 'filterYear', 'filterStatus', 'filterAssignee', 'filterClient', 'filterInvoiceDate', 'filterSentDate', 'filterNotCertified'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          currentPage = 1;
+          renderTable();
+        });
+      });
+
+      document.getElementById('pageSizeSelect').addEventListener('change', (e) => {
+        pageSize = e.target.value === 'ALL' ? 'ALL' : Number(e.target.value);
+        currentPage = 1;
+        renderTable();
+      });
+
+      document.getElementById('paginationButtons').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-page]');
+        if (!btn || btn.disabled) return;
+        currentPage = Number(btn.dataset.page);
+        renderTable();
+      });
+
+      document.getElementById('chkOnlyDuplicatesPreview').addEventListener('change', renderImportPreviewTable);
+
+      document.getElementById('btnResetFilters').addEventListener('click', () => {
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        document.getElementById('filterDay').value = '';
+        document.getElementById('filterMonth').value = '';
+        document.getElementById('filterYear').value = '';
+        document.getElementById('filterStatus').value = '';
+        document.getElementById('filterAssignee').value = '';
+        document.getElementById('filterClient').value = '';
+        document.getElementById('filterInvoiceDate').value = '';
+        document.getElementById('filterSentDate').value = '';
+        document.getElementById('filterNotCertified').checked = false;
+        renderTable();
+      });
+
+      document.getElementById('kpiGrid')?.addEventListener('click', (e) => {
+        const card = e.target.closest('.kpi-card');
+        if (!card) return;
+        const targetStatus = card.dataset.kpiStatus;
+        const sel = document.getElementById('filterStatus');
+        sel.value = sel.value === targetStatus ? '' : targetStatus;
+        renderTable();
+      });
+
+      document.getElementById('progressInvoiceFilter').addEventListener('change', renderProgressTab);
+      document.getElementById('progressByInvoiceList').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-progress-invoice]');
+        if (!card) return;
+        searchInput.value = card.dataset.progressInvoice;
+        clearSearchBtn.classList.remove('hidden');
+        switchTab('dashboard');
+      });
+
+      document.getElementById('itemsTableBody').addEventListener('click', (e) => {
+        const actionBtn = e.target.closest('button[data-action]');
+        if (actionBtn) {
+          e.stopPropagation();
+          const id = actionBtn.dataset.id;
+          const act = actionBtn.dataset.action;
+          if (act === 'assume') assumeItem(id);
+          else if (act === 'finish') finishItem(id);
+          else if (act === 'details') openItemModal(id);
+          return;
+        }
+        const row = e.target.closest('tr[data-row-id]');
+        if (row) openItemModal(row.dataset.rowId);
+      });
+
+      document.getElementById('btnCloseModal').addEventListener('click', closeItemModal);
+      // Closes only via the X button to avoid accidental closing
+      document.getElementById('modalTabDetails').addEventListener('click', () => switchModalTab('details'));
+      document.getElementById('modalTabCopy').addEventListener('click', () => switchModalTab('copy'));
+
+      let specialCodeSaveTimer = null;
+      document.getElementById('copySpecialCode').addEventListener('input', () => {
+        if (currentModalItemId) {
+          const item = state.items.find(i => i.id === currentModalItemId);
+          if (item) {
+            item.specialCode = document.getElementById('copySpecialCode').value.trim();
+            clearTimeout(specialCodeSaveTimer);
+            specialCodeSaveTimer = setTimeout(() => saveItemToServer(item), 500);
+          }
+        }
+        updateStandardCopyPreview();
+      });
+      document.getElementById('copyRefOverride').addEventListener('input', updateStandardCopyPreview);
+
+      document.getElementById('btnCopyStandardSummary').addEventListener('click', () => {
+        const txt = document.getElementById('copyStandardPreview').textContent;
+        copyToClipboard(txt);
+      });
+
+      document.querySelectorAll('.quick-obs-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ta = document.getElementById('editQcNotes');
+          const tag = btn.dataset.quickObs;
+          const cur = ta.value.trim();
+          if (!cur.includes(tag)) {
+            ta.value = cur ? `${cur} | ${tag}` : tag;
+          }
+        });
+      });
+
+      document.getElementById('btnSaveItemDetails').addEventListener('click', () => {
+        if (!currentModalItemId) return;
+        const item = state.items.find(i => i.id === currentModalItemId);
+        if (!item) return;
+        const user = getActiveUser();
+
+        const selectedCollabId = document.getElementById('editAssignee').value;
+        if (!selectedCollabId) {
+          item.assigneeId = '';
+          item.assigneeName = '';
+          if (item.status === 'In progress') item.status = 'Pending';
+        } else {
+          const chosenCollab = state.collaborators.find(c => c.id === selectedCollabId);
+          if (chosenCollab) {
+            item.assigneeId = chosenCollab.id;
+            item.assigneeName = chosenCollab.name;
+            if (item.status === 'Pending') {
+              item.status = 'In progress';
+              item.startDate = document.getElementById('editStartDate').value || todayIso();
+            }
+          }
+        }
+
+        item.ready = document.getElementById('editReady').value;
+        item.startDate = document.getElementById('editStartDate').value || item.startDate;
+        item.sentDate = document.getElementById('editSentDate').value;
+        item.qcNotes = document.getElementById('editQcNotes').value.trim();
+        item.noCertReason = document.getElementById('editReason').value.trim();
+        item.history.unshift({
+          date: nowFormatted(),
+          action: 'Information updated',
+          user: user.name,
+          detail: item.qcNotes ? `Notes: ${item.qcNotes}` : 'QC fields updated'
+        });
+
+        saveItemToServer(item);
+        renderTable();
+        openItemModal(item.id);
+        showToast('Changes saved successfully!', 'success');
+      });
+
+      document.getElementById('chkSpamIncludeDups').addEventListener('change', (e) => {
+        document.getElementById('chkIncludeDuplicates').checked = e.target.checked;
+      });
+      document.getElementById('btnCloseDuplicateSpam').addEventListener('click', () => {
+        document.getElementById('duplicateSpamBackdrop').classList.add('hidden');
+      });
+      document.getElementById('btnAcknowledgeSpam').addEventListener('click', () => {
+        document.getElementById('duplicateSpamBackdrop').classList.add('hidden');
+      });
+
+      document.getElementById('btnTwoStepClose').addEventListener('click', () => {
+        document.getElementById('twoStepImportBackdrop').classList.add('hidden');
+      });
+      document.getElementById('btnTwoStepCancel').addEventListener('click', () => {
+        document.getElementById('twoStepImportBackdrop').classList.add('hidden');
+      });
+      document.getElementById('btnTwoStepNext').addEventListener('click', () => {
+        if (twoStepStage === 1) {
+          twoStepStage = 2;
+          renderTwoStepModal();
+        } else {
+          if (!document.getElementById('chkTwoStepFinal').checked) {
+            showToast('Check the confirmation box to finish.', 'warning');
+            return;
+          }
+          document.getElementById('twoStepImportBackdrop').classList.add('hidden');
+          confirmImport();
+        }
+      });
+
+      document.getElementById('btnActionModalCancel').addEventListener('click', () => {
+        document.getElementById('actionModalBackdrop').classList.add('hidden');
+      });
+      document.getElementById('btnActionModalConfirm').addEventListener('click', () => {
+        if (pendingActionCallback && pendingActionCallback() !== false) {
+          document.getElementById('actionModalBackdrop').classList.add('hidden');
+        }
+      });
+
+      const newRecModal = document.getElementById('newRecordModalBackdrop');
+      document.getElementById('btnNewManualItem').addEventListener('click', () => {
+        const form = document.getElementById('newRecordForm');
+        form.reset();
+        form.elements.invoiceDate.value = todayIso();
+        newRecModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseNewRecord').addEventListener('click', () => newRecModal.classList.add('hidden'));
+      document.getElementById('btnCancelNewRecord').addEventListener('click', () => newRecModal.classList.add('hidden'));
+      document.getElementById('newRecordForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const dt = fd.get('invoiceDate') || todayIso();
+        const year = dt.slice(0, 4) || '2027';
+        if (!state.years.includes(year)) state.years.push(year);
+
+        const newItem = {
+          id: 'item-' + Date.now(),
+          year,
+          invoiceNumber: fd.get('invoiceNumber').trim(),
+          invoiceDate: dt,
+          orderNumber: fd.get('orderNumber').trim(),
+          purchaseOrder: fd.get('purchaseOrder').trim(),
+          orderItem: fd.get('orderItem').trim(),
+          itemCode: fd.get('itemCode').trim(),
+          description: fd.get('description').trim(),
+          alloy: fd.get('alloy').trim(),
+          orderedQty: Number(fd.get('orderedQty')) || 0,
+          invoicedQty: Number(fd.get('invoicedQty')) || 0,
+          reference: fd.get('reference').trim(),
+          client: fd.get('client').trim(),
+          orderNotes: fd.get('orderNotes').trim(),
+          specialCode: '',
+          ready: '',
+          status: 'Pending',
+          assigneeId: '',
+          assigneeName: '',
+          startDate: '',
+          sentDate: '',
+          qcNotes: '',
+          noCertReason: '',
+          history: [
+            { date: nowFormatted(), action: 'Manual entry', user: getActiveUser().name, detail: 'Item added manually' }
+          ]
+        };
+
+        state.items.unshift(newItem);
+        createItemOnServer(newItem, [year]);
+        newRecModal.classList.add('hidden');
+        renderHeader();
+        renderTable();
+        showToast(`Item for invoice ${newItem.invoiceNumber} registered!`, 'success');
+      });
+
+      const dropzone = document.getElementById('importDropzone');
+      const fileInput = document.getElementById('importFileInput');
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('border-blue-500', 'bg-blue-50/50');
+      });
+      dropzone.addEventListener('dragleave', () => {
+        dropzone.classList.remove('border-blue-500', 'bg-blue-50/50');
+      });
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('border-blue-500', 'bg-blue-50/50');
+        if (e.dataTransfer.files[0]) handleFileUpload(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files[0]) handleFileUpload(e.target.files[0]);
+        fileInput.value = '';
+      });
+
+      function handleFileUpload(file) {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const content = ev.target.result;
+          const name = file.name.toLowerCase();
+          let rows = [];
+          if (name.endsWith('.html') || name.endsWith('.htm')) rows = parseHtmlTable(content);
+          else if (name.endsWith('.xml')) rows = parseXmlRecords(content);
+          else rows = parseDelimitedText(content);
+          analyzeImportRows(rows, file.name);
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+
+      document.getElementById('btnParseRawText').addEventListener('click', () => {
+        const txt = document.getElementById('importRawText').value.trim();
+        if (!txt) {
+          showToast('Paste the data into the field before analyzing.', 'warning');
+          return;
+        }
+        const rows = parseDelimitedText(txt);
+        analyzeImportRows(rows, 'pasted_text.csv');
+      });
+
+      document.getElementById('btnLoadSampleImport').addEventListener('click', () => {
+        const sample = [
+          'INVOICE NO;INVOICE DATE;ORDER;PURCHASE ORDER;ORDER ITEM;ITEM CODE;DESCRIPTION;ALLOY;ORDERED QTY;INVOICED QTY;REFERENCE;CLIENT;ORDER NOTES',
+          '10420;2027-01-16;1001;4500012345-00010;1;900100001;MACHINED BRACKET MODEL A100;STEEL 1045;4;4;REF-1001;EXAMPLE INDUSTRIES LTD;Standard order',
+          '10421;2027-01-16;1002;4500012399;1;900100002;PRECISION MACHINED SHAFT Ø45;AISI 4140;10;10;DWG-9001-A;SAMPLE COMPANY INC.;New order',
+          '10415;2027-01-14;995;4500012100;1;900100002;PRECISION MACHINED SHAFT Ø45;AISI 4140;12;12;DWG-9001-A;SAMPLE COMPANY INC.;Already exists in the system',
+          '10421;2027-01-16;1002;4500012399;1;900100002;PRECISION MACHINED SHAFT Ø45;AISI 4140;10;10;DWG-9001-A;SAMPLE COMPANY INC.;Possible duplicate'
+        ].join('\n');
+        document.getElementById('importRawText').value = sample;
+        analyzeImportRows(parseDelimitedText(sample), 'sample_billing_2027.csv');
+      });
+
+      document.getElementById('btnCancelImportPreview').addEventListener('click', () => {
+        pendingImportAnalysis = null;
+        document.getElementById('importPreviewSection').classList.add('hidden');
+      });
+      document.getElementById('btnConfirmImport').addEventListener('click', openTwoStepImportModal);
+
+      document.getElementById('btnAddCollaborator').addEventListener('click', addCollaborator);
+      document.getElementById('collaboratorsConfigList').addEventListener('click', (e) => {
+        const rmBtn = e.target.closest('button[data-remove-collab]');
+        if (rmBtn) {
+          removeCollaborator(rmBtn.dataset.removeCollab);
+          return;
+        }
+        const pickBtn = e.target.closest('button[data-pick-collab]');
+        if (pickBtn && !pickBtn.disabled) {
+          const cid = pickBtn.dataset.pickCollab;
+          const hex = pickBtn.dataset.pickColor;
+          const inUse = state.collaborators.some(c => c.id !== cid && c.color.toLowerCase() === hex.toLowerCase());
+          if (inUse) {
+            showToast('That color is already used by another collaborator.', 'warning');
+            return;
+          }
+          const target = state.collaborators.find(c => c.id === cid);
+          if (target) {
+            target.color = hex;
+            saveConfigToServer();
+            renderHeader();
+            renderTable();
+            renderSettings();
+          }
+        }
+      });
+
+      document.getElementById('btnSaveCollaborators').addEventListener('click', () => {
+        state.collaborators = state.collaborators.map(c => {
+          const nameInput = document.querySelector(`input[data-collab-name="${c.id}"]`);
+          const newName = (nameInput?.value.trim()) || c.name;
+          state.items.forEach(it => {
+            if (it.assigneeId === c.id) it.assigneeName = newName;
+          });
+          return { ...c, name: newName };
+        });
+        saveConfigToServer();
+        renderHeader();
+        renderTable();
+        renderSettings();
+        showToast('Team names and colors saved!', 'success');
+      });
+
+      document.getElementById('btnSaveSettings')?.addEventListener('click', () => {
+        state.deadlineTime = document.getElementById('cfgDeadlineTime').value || '10:00';
+        saveConfigToServer();
+        renderDailyStatus();
+        showToast('Update settings saved!', 'success');
+      });
+
+      document.getElementById('btnAddYear')?.addEventListener('click', () => {
+        const y = document.getElementById('cfgNewYear').value.trim();
+        if (!/^\d{4}$/.test(y)) {
+          showToast('Enter a valid 4-digit year (e.g. 2028).', 'warning');
+          return;
+        }
+        if (!state.years.includes(y)) {
+          state.years.push(y);
+          state.years.sort();
+        }
+        saveConfigToServer();
+        renderHeader();
+        showToast(`Fiscal year ${y} added.`, 'success');
+      });
+
+      document.getElementById('btnBackupJson')?.addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `cq_manager_backup_${todayIso()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('JSON backup downloaded!', 'success');
+      });
+
+      document.getElementById('btnResetDemo')?.addEventListener('click', () => {
+        openActionModal({
+          title: 'Clear all data',
+          desc: 'This will remove all current invoices and histories, leaving the system clean.',
+          confirmText: 'Clear All',
+          onConfirm: async () => {
+            await apiRequest('/api/reset', 'POST', {});
+            await fetchServerState(true);
+            showToast('System cleared successfully!', 'info');
+          }
+        });
+      });
+
+      function startRealtimeSync() {
+        stopRealtimeSync();
+        if (!isAuthenticated || window.location.protocol === 'file:') return;
+
+        if (typeof EventSource !== 'undefined') {
+          const connectSSE = () => {
+            if (!isAuthenticated) return;
+            sseSource = new EventSource('/api/events');
+            sseSource.onmessage = async (ev) => {
+              try {
+                const payload = JSON.parse(ev.data);
+                if (payload && typeof payload.version === 'number' && payload.version !== serverVersion && !isSaving) {
+                  await fetchServerState(true);
+                } else {
+                  setSyncStatus('ok', 'Real-time');
+                }
+              } catch (e) { /* ignore */ }
+            };
+            sseSource.onerror = () => {
+              if (!isAuthenticated) return;
+              setSyncStatus('err', 'Reconnecting...');
+              if (sseSource) {
+                sseSource.close();
+                sseSource = null;
+              }
+              setTimeout(connectSSE, 3000);
+            };
+          };
+          connectSSE();
+        }
+
+        // Lightweight fallback every 2.5s in case a firewall holds back SSE
+        pollingTimer = setInterval(async () => {
+          if (!isAuthenticated || isSaving || isFetchingState) return;
+          try {
+            const v = await apiRequest('/api/version', 'GET');
+            if (v && typeof v.version === 'number' && v.version !== serverVersion) {
+              await fetchServerState(true);
+            } else {
+              setSyncStatus('ok', 'Real-time');
+            }
+          } catch (e) {
+            if (e && e.status === 401) return;
+            setSyncStatus('err', 'No connection');
+          }
+        }, 2500);
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+        const errEl = document.getElementById('loginError');
+        const btn = document.getElementById('btnLoginSubmit');
+        errEl.classList.add('hidden');
+        btn.disabled = true;
+        btn.textContent = 'Signing in...';
+        try {
+          const res = await apiRequest('/api/login', 'POST', { username, password });
+          if (res && res.ok && res.user) {
+            state.activeUserId = res.user.id;
+            isAuthenticated = true;
+            document.getElementById('loginPassword').value = '';
+            hideLoginOverlay();
+            await fetchServerState(false);
+            startRealtimeSync();
+            showToast(`Welcome, ${res.user.name}!`, 'success');
+          }
+        } catch (err) {
+          errEl.textContent = (err && err.message && !err.message.startsWith('HTTP '))
+            ? err.message
+            : 'Invalid username or password.';
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Sign in';
+        }
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', async () => {
+        try {
+          await apiRequest('/api/logout', 'POST', {});
+        } catch (e) { /* ignore */ }
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+        handleUnauthorized('');
+        showToast('You have signed out.', 'info');
+      });
+
+      // Init & Real-time Multi-PC Sync (SSE + Polling Fallback)
+      renderHeader();
+      switchTab('dashboard');
+
+      if (window.location.protocol === 'file:') {
+        hideLoginOverlay();
+        document.getElementById('fileProtocolWarning')?.classList.remove('hidden');
+        setSyncStatus('err', 'Open via http://localhost:8080');
+      } else {
+        fetchServerState(false).then((ok) => {
+          if (ok) startRealtimeSync();
+        });
+      }
+    })();
+  </script>
+
+</body></html>
